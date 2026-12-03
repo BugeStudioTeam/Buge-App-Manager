@@ -88,6 +88,7 @@ class ActivityDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.root.isSelected = true
         packageName = arguments?.getString(ARG_PACKAGE_NAME) ?: run {
             closeListener?.onDetailClose()
             return

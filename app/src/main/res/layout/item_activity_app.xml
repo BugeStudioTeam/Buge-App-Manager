@@ -46,7 +46,9 @@
                     android:layout_weight="1"
                     android:textStyle="bold"
                     android:maxLines="1"
-                    android:ellipsize="end"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
                     android:singleLine="true"
                     style="@style/TextAppearance.Material3.BodyLarge" />
 
@@ -72,7 +74,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:maxLines="1"
-                android:ellipsize="end"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
                 android:alpha="0.6"
                 android:singleLine="true"
                 style="@style/TextAppearance.Material3.BodySmall" />

@@ -14,6 +14,11 @@
         android:layout_height="wrap_content"
         android:layout_weight="0.4"
         android:alpha="0.6"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:ellipsize="marquee"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:scrollHorizontally="true"
         style="@style/TextAppearance.Material3.BodySmall" />
 
     <TextView
@@ -22,6 +27,11 @@
         android:layout_height="wrap_content"
         android:layout_weight="0.6"
         android:textIsSelectable="true"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:ellipsize="marquee"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:scrollHorizontally="true"
         style="@style/TextAppearance.Material3.BodySmall" />
 
 </LinearLayout>

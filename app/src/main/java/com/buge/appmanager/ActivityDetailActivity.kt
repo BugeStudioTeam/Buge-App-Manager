@@ -25,6 +25,7 @@ import com.buge.appmanager.databinding.ActivityActivityDetailBinding
 import com.buge.appmanager.model.ActivityDetail
 import com.buge.appmanager.shizuku.ShizukuManager
 import com.buge.appmanager.util.LogManager
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.util.SnackbarHelper
 import com.buge.appmanager.util.SpringAnimationHelper
 import com.buge.appmanager.viewmodel.ActivityDetailViewModel
@@ -55,6 +56,7 @@ class ActivityDetailActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        MarqueeHelper.apply(binding.root)
 
         packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME) ?: run {
             finish()

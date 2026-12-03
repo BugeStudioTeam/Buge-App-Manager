@@ -14,6 +14,7 @@ import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.buge.appmanager.BaseActivity
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.adapter.AppPermissionAdapter
 import com.buge.appmanager.adapter.AppPermissionItem
 import com.buge.appmanager.data.AppRepository
@@ -40,7 +41,8 @@ class PermissionsFragment : Fragment() {
         R.id.chip_overlay,
         R.id.chip_install_unknown,
         R.id.chip_write_settings,
-        R.id.chip_manage_storage
+        R.id.chip_manage_storage,
+        R.id.chip_clipboard
     )
 
     override fun onCreateView(
@@ -53,6 +55,7 @@ class PermissionsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        MarqueeHelper.apply(binding.root)
         currentPermissionLabel = getString(R.string.perm_microphone)
 
         updateDhizukuChipVisibility()
@@ -173,6 +176,13 @@ class PermissionsFragment : Fragment() {
                 }
                 checkedIds.contains(R.id.chip_vibrate) -> {
                     Pair(AppRepository.PERMISSION_VIBRATE, getString(R.string.perm_vibrate))
+                }
+                checkedIds.contains(R.id.chip_clipboard) -> {
+                    if (ShizukuManager.isDhizukuMode()) {
+                        Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
+                    } else {
+                        Pair(AppRepository.PERMISSION_CLIPBOARD, getString(R.string.perm_clipboard))
+                    }
                 }
                 else -> Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
             }

@@ -258,6 +258,7 @@
     <string name="perm_body_sensors">身体传感器</string>
     <string name="perm_notifications">通知</string>
     <string name="perm_vibrate">振动</string>
+    <string name="perm_clipboard">剪贴板</string>
     <string name="perm_overlay">显示在其他应用上层</string>
     <string name="perm_install_unknown">安装未知应用</string>
     <string name="perm_install_unknown_desc">允许应用安装 APK 包，本地更新选项需要此权限</string>

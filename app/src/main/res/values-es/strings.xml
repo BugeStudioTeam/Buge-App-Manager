@@ -258,6 +258,7 @@
     <string name="perm_body_sensors">Sensores corporales</string>
     <string name="perm_notifications">Notificaciones</string>
     <string name="perm_vibrate">Vibrar</string>
+    <string name="perm_clipboard">Portapapeles</string>
     <string name="perm_overlay">Mostrar sobre otras apps</string>
     <string name="perm_install_unknown">Instalar apps desconocidas</string>
     <string name="perm_install_unknown_desc">Permite a la app instalar paquetes APK, necesario para la opción de actualización local</string>

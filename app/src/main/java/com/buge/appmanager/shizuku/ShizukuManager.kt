@@ -269,6 +269,9 @@ object ShizukuManager {
             "android.permission.VIBRATE" -> {
                 executeCommand("appops set $packageName VIBRATE allow")
             }
+            "android.permission.READ_CLIPBOARD" -> {
+                executeCommand("appops set $packageName READ_CLIPBOARD allow")
+            }
             "android.permission.MANAGE_EXTERNAL_STORAGE" -> {
                 grantManageExternalStorage(packageName)
             }
@@ -303,6 +306,9 @@ object ShizukuManager {
             }
             "android.permission.VIBRATE" -> {
                 executeCommand("appops set $packageName VIBRATE ignore")
+            }
+            "android.permission.READ_CLIPBOARD" -> {
+                executeCommand("appops set $packageName READ_CLIPBOARD ignore")
             }
             "android.permission.MANAGE_EXTERNAL_STORAGE" -> {
                 revokeManageExternalStorage(packageName)
@@ -416,6 +422,25 @@ object ShizukuManager {
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error checking VIBRATE: ${e.message}")
+            null
+        }
+    }
+
+    suspend fun getReadClipboardStatus(packageName: String): Boolean? {
+        return try {
+            val result = executeCommand("appops get $packageName READ_CLIPBOARD")
+            if (result.success) {
+                when {
+                    result.output.contains("allow") -> true
+                    result.output.contains("ignore") -> false
+                    result.output.contains("deny") -> false
+                    else -> null
+                }
+            } else {
+                null
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error checking READ_CLIPBOARD: ${e.message}")
             null
         }
     }

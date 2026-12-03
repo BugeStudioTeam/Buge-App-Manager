@@ -258,6 +258,7 @@
     <string name="perm_body_sensors">신체 센서</string>
     <string name="perm_notifications">알림</string>
     <string name="perm_vibrate">진동</string>
+    <string name="perm_clipboard">클립보드</string>
     <string name="perm_overlay">다른 앱 위에 표시</string>
     <string name="perm_install_unknown">알 수 없는 앱 설치</string>
     <string name="perm_install_unknown_desc">앱이 APK 패키지를 설치할 수 있도록 허용하며, 로컬 업데이트 옵션에 필요합니다</string>

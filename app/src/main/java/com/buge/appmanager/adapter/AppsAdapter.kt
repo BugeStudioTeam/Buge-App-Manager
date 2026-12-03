@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.AppInfo
 import com.buge.appmanager.util.CornerPressAnimator
 
@@ -79,6 +80,7 @@ class AppsAdapter(
     }
 
     override fun onBindViewHolder(holder: AppViewHolder, position: Int) {
+        MarqueeHelper.apply(holder.itemView)
         holder.bind(getItem(position))
         applyItemBackground(holder, position)
         setupItemClickListeners(holder, position)

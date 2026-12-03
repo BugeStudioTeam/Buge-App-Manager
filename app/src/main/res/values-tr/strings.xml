@@ -257,6 +257,7 @@
     <string name="perm_body_sensors">Vücut Sensörleri</string>
     <string name="perm_notifications">Bildirimler</string>
     <string name="perm_vibrate">Titreşim</string>
+    <string name="perm_clipboard">Pano</string>
     <string name="perm_overlay">Diğer Uygulamaların Üzerinde Göster</string>
     <string name="perm_install_unknown">Bilinmeyen Uygulamaları Yükle</string>
     <string name="perm_install_unknown_desc">Uygulamanın APK paketlerini yüklemesine izin verir, yerel güncelleme seçeneği için gereklidir</string>

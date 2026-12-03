@@ -123,6 +123,13 @@
                     android:text="@string/perm_vibrate" />
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_clipboard"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perm_clipboard" />
+
+                <com.google.android.material.chip.Chip
                     android:id="@+id/chip_overlay"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
@@ -181,6 +188,11 @@
                     android:layout_marginEnd="12dp"
                     android:textSize="14sp"
                     android:minWidth="60dp"
+                    android:maxLines="1"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true"
                     style="@style/TextAppearance.Material3.LabelLarge" />
 
                 <com.google.android.material.button.MaterialButton
@@ -220,7 +232,9 @@
                     android:minWidth="0dp"
                     android:singleLine="true"
                     android:maxLines="1"
-                    android:ellipsize="end"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
                     android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -233,7 +247,9 @@
                     android:minWidth="0dp"
                     android:singleLine="true"
                     android:maxLines="1"
-                    android:ellipsize="end"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -277,10 +293,16 @@
                 android:alpha="0.3" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="No apps with this permission"
                 android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
                 style="@style/TextAppearance.Material3.BodyLarge"
                 android:alpha="0.5" />
 

@@ -14,6 +14,7 @@ import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.buge.appmanager.BaseActivity
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.adapter.AppPermissionAdapter
 import com.buge.appmanager.adapter.AppPermissionItem
 import com.buge.appmanager.data.AppRepository
@@ -54,7 +55,7 @@ class PermissionsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.root.isSelected = true
+        MarqueeHelper.apply(binding.root)
         currentPermissionLabel = getString(R.string.perm_microphone)
 
         updateDhizukuChipVisibility()

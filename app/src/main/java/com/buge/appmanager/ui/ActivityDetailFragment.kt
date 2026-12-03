@@ -24,6 +24,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.adapter.ActivityDetailAdapter
 import com.buge.appmanager.databinding.FragmentActivityDetailBinding
 import com.buge.appmanager.model.ActivityDetail
@@ -88,7 +89,7 @@ class ActivityDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.root.isSelected = true
+        MarqueeHelper.apply(binding.root)
         packageName = arguments?.getString(ARG_PACKAGE_NAME) ?: run {
             closeListener?.onDetailClose()
             return

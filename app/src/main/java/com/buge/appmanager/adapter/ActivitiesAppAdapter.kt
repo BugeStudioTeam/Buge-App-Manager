@@ -11,6 +11,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.AppInfo
 import com.buge.appmanager.util.CornerPressAnimator
 
@@ -32,7 +33,7 @@ class ActivitiesAppAdapter(
     }
 
     override fun onBindViewHolder(holder: AppViewHolder, position: Int) {
-        holder.itemView.isSelected = true
+        MarqueeHelper.apply(holder.itemView)
         holder.bind(items[position])
         
         // Set corner radius based on position

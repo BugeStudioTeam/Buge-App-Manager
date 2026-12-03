@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.PermissionInfo
 import com.google.android.material.button.MaterialButton
 
@@ -26,7 +27,7 @@ class PermissionDetailAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemView.isSelected = true
+        MarqueeHelper.apply(holder.itemView)
         holder.bind(getItem(position))
     }
 

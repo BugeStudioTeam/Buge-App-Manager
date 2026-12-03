@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.ActivityDetail
 import com.buge.appmanager.util.CornerPressAnimator
 import com.google.android.material.button.MaterialButton
@@ -31,7 +32,7 @@ class ActivityDetailAdapter(
 
     override fun onBindViewHolder(holder: ActivityViewHolder, position: Int) {
         val activity = getItem(position)
-        holder.itemView.isSelected = true
+        MarqueeHelper.apply(holder.itemView)
         holder.bind(activity)
         updateItemBackground(holder, position)
 

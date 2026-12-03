@@ -27,6 +27,7 @@ import com.buge.appmanager.model.PermissionInfo
 import com.buge.appmanager.shizuku.ShizukuManager
 import com.buge.appmanager.util.LocaleManager
 import com.buge.appmanager.util.LogManager
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.util.PreferencesManager
 import com.buge.appmanager.util.SystemOpChecker
 import com.buge.appmanager.viewmodel.AppDetailViewModel
@@ -62,7 +63,7 @@ class AppDetailActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAppDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.root.isSelected = true
+        MarqueeHelper.apply(binding.root)
 
         packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME) ?: run {
             finish()
@@ -1241,7 +1242,7 @@ class AppDetailActivity : BaseActivity() {
 
     private fun addInfoRow(label: String, value: String) {
         val row = LayoutInflater.from(this).inflate(R.layout.item_info_row, binding.infoContainer, false)
-        row.isSelected = true
+        MarqueeHelper.apply(row)
         row.findViewById<TextView>(R.id.label).text = label
         row.findViewById<TextView>(R.id.value).text = value
         binding.infoContainer.addView(row)

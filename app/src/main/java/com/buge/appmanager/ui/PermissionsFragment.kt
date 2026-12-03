@@ -54,6 +54,7 @@ class PermissionsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.root.isSelected = true
         currentPermissionLabel = getString(R.string.perm_microphone)
 
         updateDhizukuChipVisibility()

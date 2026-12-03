@@ -151,10 +151,17 @@
                         android:alpha="0.3" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
+                        android:gravity="center"
                         android:text="@string/no_apps_found"
+                        android:maxLines="1"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
+                        android:selected="true"
+                        android:singleLine="true"
                         android:alpha="0.5"
                         style="@style/TextAppearance.Material3.BodyLarge" />
 

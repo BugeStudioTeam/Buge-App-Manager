@@ -51,25 +51,43 @@
 
                 <TextView
                     android:id="@+id/app_name"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:textStyle="bold"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
                     style="@style/TextAppearance.Material3.HeadlineSmall" />
 
                 <TextView
                     android:id="@+id/package_name"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
                     style="@style/TextAppearance.Material3.BodyMedium"
                     android:alpha="0.7" />
 
                 <TextView
                     android:id="@+id/app_version"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
                     style="@style/TextAppearance.Material3.LabelMedium"
                     android:alpha="0.7" />
 
@@ -98,6 +116,11 @@
                         android:text="@string/open_app"
                         android:gravity="center"
                         android:textAlignment="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
                         android:textColor="?attr/colorOnPrimary"
                         app:backgroundTint="?attr/colorPrimary"
                         android:background="@drawable/bg_setting_item_top_left_large" />
@@ -111,6 +134,11 @@
                         android:text="@string/app_info"
                         android:gravity="center"
                         android:textAlignment="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
                         android:textColor="?attr/colorOnSecondaryContainer"
                         app:backgroundTint="?attr/colorSecondaryContainer"
                         android:background="@drawable/bg_setting_item_top_right_large" />
@@ -133,6 +161,11 @@
                         android:text="@string/force_stop"
                         android:gravity="center"
                         android:textAlignment="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
                         android:textColor="?attr/colorOnErrorContainer"
                         app:backgroundTint="?attr/colorErrorContainer"
                         android:background="@drawable/bg_setting_item_all_small" />
@@ -146,6 +179,11 @@
                         android:text="@string/uninstall"
                         android:gravity="center"
                         android:textAlignment="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
                         android:textColor="?attr/colorOnErrorContainer"
                         app:backgroundTint="?attr/colorErrorContainer"
                         android:background="@drawable/bg_setting_item_all_small" />
@@ -167,6 +205,11 @@
                         android:text="@string/clear_data"
                         android:gravity="center"
                         android:textAlignment="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
                         android:textColor="?attr/colorOnSecondaryContainer"
                         app:backgroundTint="?attr/colorSecondaryContainer"
                         android:background="@drawable/bg_setting_item_bottom_left_large" />
@@ -180,6 +223,11 @@
                         android:text="@string/disable_app"
                         android:gravity="center"
                         android:textAlignment="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
                         android:textColor="?attr/colorOnPrimaryContainer"
                         app:backgroundTint="?attr/colorPrimaryContainer"
                         android:background="@drawable/bg_setting_item_bottom_right_large" />
@@ -202,9 +250,14 @@
                     android:padding="16dp">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/title_app_detail"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
                         style="@style/TextAppearance.Material3.TitleMedium"
                         android:layout_marginBottom="8dp" />
 
@@ -243,6 +296,11 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/permissions_title"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:ellipsize="marquee"
+                            android:marqueeRepeatLimit="marquee_forever"
+                            android:scrollHorizontally="true"
                             style="@style/TextAppearance.Material3.TitleMedium" />
 
                         <TextView
@@ -250,6 +308,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.6"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:ellipsize="marquee"
+                            android:marqueeRepeatLimit="marquee_forever"
+                            android:scrollHorizontally="true"
                             style="@style/TextAppearance.Material3.LabelMedium" />
 
                     </LinearLayout>

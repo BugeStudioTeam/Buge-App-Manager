@@ -14,6 +14,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.AppInfo
 
 data class LabelAppItem(
@@ -74,6 +75,7 @@ class LabelAppAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        MarqueeHelper.apply(holder.itemView)
         val item = items[position]
         holder.bind(item, selectionMode)
         applyItemBackground(holder, position)

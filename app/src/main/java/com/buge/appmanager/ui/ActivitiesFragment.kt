@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.buge.appmanager.ActivityDetailActivity
 import com.buge.appmanager.BaseActivity
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.adapter.ActivitiesAppAdapter
 import com.buge.appmanager.databinding.FragmentActivitiesBinding
 import com.buge.appmanager.model.AppInfo
@@ -56,6 +57,7 @@ class ActivitiesFragment : Fragment(), ActivityDetailFragment.OnDetailCloseListe
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        MarqueeHelper.apply(binding.root)
 
         isTabletMode = isLargeScreen()
 

@@ -117,6 +117,9 @@ class AppRepository(private val context: Context) {
         val PERMISSION_VIBRATE = listOf(
             "android.permission.VIBRATE"
         )
+        val PERMISSION_CLIPBOARD = listOf(
+            "android.permission.READ_CLIPBOARD"
+        )
         val ALL_DANGEROUS_PERMISSIONS = (
             PERMISSION_MICROPHONE + PERMISSION_CAMERA + PERMISSION_LOCATION +
             PERMISSION_BACKGROUND_LOCATION + PERMISSION_CONTACTS + PERMISSION_STORAGE +
@@ -130,7 +133,8 @@ class AppRepository(private val context: Context) {
         val APPOP_PERMISSIONS = setOf(
             "android.permission.SYSTEM_ALERT_WINDOW",
             "android.permission.REQUEST_INSTALL_PACKAGES",
-            "android.permission.VIBRATE"
+            "android.permission.VIBRATE",
+            "android.permission.READ_CLIPBOARD"
         )
 
         val APPOP_ONLY_PERMISSIONS = setOf(
@@ -141,7 +145,8 @@ class AppRepository(private val context: Context) {
             "android.permission.SYSTEM_ALERT_WINDOW",
             "android.permission.REQUEST_INSTALL_PACKAGES",
             "android.permission.WRITE_SETTINGS",
-            "android.permission.MANAGE_EXTERNAL_STORAGE"
+            "android.permission.MANAGE_EXTERNAL_STORAGE",
+            "android.permission.READ_CLIPBOARD"
         )
     }
 
@@ -186,6 +191,20 @@ class AppRepository(private val context: Context) {
                             packageName
                         )
                         mode == AppOpsManager.MODE_ALLOWED
+                    } else {
+                        true
+                    }
+                }
+                "android.permission.READ_CLIPBOARD" -> {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        val appOps = context.getSystemService(AppOpsManager::class.java)
+                        val uid = pm.getApplicationInfo(packageName, 0).uid
+                        val mode = appOps.checkOpNoThrow(
+                            "android:read_clipboard",
+                            uid,
+                            packageName
+                        )
+                        mode == AppOpsManager.MODE_ALLOWED || mode == AppOpsManager.MODE_DEFAULT
                     } else {
                         true
                     }
@@ -523,6 +542,18 @@ class AppRepository(private val context: Context) {
                 )
             }
 
+            if (!isDhizuku && !permissions.any { it.name == "android.permission.READ_CLIPBOARD" }) {
+                val clipboardStatus = getSpecialPermissionStatus(packageName, "android.permission.READ_CLIPBOARD")
+                permissions.add(
+                    PermissionInfo(
+                        name = "android.permission.READ_CLIPBOARD",
+                        isGranted = clipboardStatus ?: true,
+                        isRuntime = true,
+                        isDangerous = true
+                    )
+                )
+            }
+
             permissions.sortedWith(compareByDescending<PermissionInfo> { it.isDangerous }.thenBy { it.name })
         } catch (e: Exception) {
             Log.e(TAG, "Error getting permissions for $packageName: ${e.message}")
@@ -571,6 +602,9 @@ class AppRepository(private val context: Context) {
                             }
                             "android.permission.VIBRATE" -> {
                                 getSpecialPermissionStatus(app.packageName, "android.permission.VIBRATE") ?: false
+                            }
+                            "android.permission.READ_CLIPBOARD" -> {
+                                getSpecialPermissionStatus(app.packageName, "android.permission.READ_CLIPBOARD") ?: true
                             }
                             else -> {
                                 val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -628,7 +662,11 @@ class AppRepository(private val context: Context) {
                 val appPermMap = mutableMapOf<String, Boolean>()
 
                 for (targetPerm in filteredPermissions) {
-                    val hasInManifest = hasPermissionInManifest(app.packageName, targetPerm)
+                    val hasInManifest = if (targetPerm == "android.permission.READ_CLIPBOARD") {
+                        true
+                    } else {
+                        hasPermissionInManifest(app.packageName, targetPerm)
+                    }
 
                     if (hasInManifest) {
                         val isGranted = when (targetPerm) {
@@ -646,6 +684,9 @@ class AppRepository(private val context: Context) {
                             }
                             "android.permission.VIBRATE" -> {
                                 getSpecialPermissionStatus(app.packageName, "android.permission.VIBRATE") ?: false
+                            }
+                            "android.permission.READ_CLIPBOARD" -> {
+                                getSpecialPermissionStatus(app.packageName, "android.permission.READ_CLIPBOARD") ?: true
                             }
                             else -> {
                                 val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

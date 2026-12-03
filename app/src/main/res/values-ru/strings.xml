@@ -258,6 +258,7 @@
     <string name="perm_body_sensors">Датчики тела</string>
     <string name="perm_notifications">Уведомления</string>
     <string name="perm_vibrate">Вибрация</string>
+    <string name="perm_clipboard">Буфер обмена</string>
     <string name="perm_overlay">Поверх других приложений</string>
     <string name="perm_install_unknown">Установка неизвестных приложений</string>
     <string name="perm_install_unknown_desc">Позволяет приложению устанавливать пакеты APK, необходимо для параметра локального обновления</string>

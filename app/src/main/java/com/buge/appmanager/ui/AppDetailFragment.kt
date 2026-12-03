@@ -21,6 +21,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.buge.appmanager.R
+import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.adapter.PermissionDetailAdapter
 import com.buge.appmanager.data.AppRepository
 import com.buge.appmanager.databinding.FragmentAppDetailBinding
@@ -90,6 +91,7 @@ class AppDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        MarqueeHelper.apply(binding.root)
         packageName = arguments?.getString(ARG_PACKAGE_NAME) ?: run {
             closeListener?.onDetailClose()
             return
@@ -793,6 +795,7 @@ class AppDetailFragment : Fragment() {
 
     private fun addInfoRow(label: String, value: String) {
         val row = LayoutInflater.from(requireContext()).inflate(R.layout.item_info_row, binding.infoContainer, false)
+        MarqueeHelper.apply(row)
         row.findViewById<TextView>(R.id.label).text = label
         row.findViewById<TextView>(R.id.value).text = value
         binding.infoContainer.addView(row)

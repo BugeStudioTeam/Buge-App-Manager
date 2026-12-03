@@ -43,8 +43,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textStyle="bold"
-                    android:maxLines="2"
-                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true"
                     style="@style/TextAppearance.Material3.BodyMedium" />
 
                 <TextView
@@ -52,7 +55,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
-                    android:ellipsize="end"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true"
                     android:alpha="0.6"
                     android:textSize="11sp" />
 
@@ -67,7 +73,11 @@
                 android:paddingHorizontal="12dp"
                 android:text="@string/launch"
                 android:textSize="12sp"
-                android:maxLines="1" />
+                android:maxLines="1"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true" />
 
         </LinearLayout>
 
@@ -79,9 +89,15 @@
 
             <TextView
                 android:id="@+id/export_status"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:textSize="11sp" />
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true" />
 
             <View
                 android:layout_width="8dp"
@@ -92,6 +108,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="11sp"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
                 android:alpha="0.6" />
 
         </LinearLayout>
@@ -102,6 +123,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textSize="10sp"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:scrollHorizontally="true"
             android:alpha="0.5"
             android:visibility="gone" />
 

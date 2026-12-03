@@ -1,0 +1,8 @@
+**14.98.169**
+
+**Added**
+- Added Clipboard access permission (issue #193 by @bauerpost)
+- Added marquee animation effect to prevent text overflow
+
+**Contributors of this version:**
+- @bauerpost

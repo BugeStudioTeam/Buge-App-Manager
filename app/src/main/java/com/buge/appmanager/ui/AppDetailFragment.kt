@@ -90,6 +90,7 @@ class AppDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.root.isSelected = true
         packageName = arguments?.getString(ARG_PACKAGE_NAME) ?: run {
             closeListener?.onDetailClose()
             return
@@ -793,6 +794,7 @@ class AppDetailFragment : Fragment() {
 
     private fun addInfoRow(label: String, value: String) {
         val row = LayoutInflater.from(requireContext()).inflate(R.layout.item_info_row, binding.infoContainer, false)
+        row.isSelected = true
         row.findViewById<TextView>(R.id.label).text = label
         row.findViewById<TextView>(R.id.value).text = value
         binding.infoContainer.addView(row)

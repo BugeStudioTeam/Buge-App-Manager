@@ -19,7 +19,6 @@
         android:ellipsize="marquee"
         android:marqueeRepeatLimit="marquee_forever"
         android:scrollHorizontally="true"
-        android:selected="true"
         style="@style/TextAppearance.Material3.BodySmall" />
 
     <TextView
@@ -33,7 +32,6 @@
         android:ellipsize="marquee"
         android:marqueeRepeatLimit="marquee_forever"
         android:scrollHorizontally="true"
-        android:selected="true"
         style="@style/TextAppearance.Material3.BodySmall" />
 
 </LinearLayout>

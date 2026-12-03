@@ -63,7 +63,6 @@
                     android:ellipsize="marquee"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
-                    android:selected="true"
                     android:singleLine="true"
                     style="@style/TextAppearance.Material3.BodyMedium"
                     android:transitionName="appName" />
@@ -93,7 +92,6 @@
                 android:ellipsize="marquee"
                 android:marqueeRepeatLimit="marquee_forever"
                 android:scrollHorizontally="true"
-                android:selected="true"
                 android:alpha="0.6"
                 android:singleLine="true"
                 android:layout_marginTop="2dp"
@@ -114,7 +112,6 @@
             android:ellipsize="marquee"
             android:marqueeRepeatLimit="marquee_forever"
             android:scrollHorizontally="true"
-            android:selected="true"
             android:transitionName="statusChip"
             app:chipStrokeWidth="0dp"
             app:chipMinTouchTargetSize="0dp"

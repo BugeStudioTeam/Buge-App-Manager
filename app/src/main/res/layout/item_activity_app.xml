@@ -49,7 +49,6 @@
                     android:ellipsize="marquee"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
-                    android:selected="true"
                     android:singleLine="true"
                     style="@style/TextAppearance.Material3.BodyLarge" />
 
@@ -78,7 +77,6 @@
                 android:ellipsize="marquee"
                 android:marqueeRepeatLimit="marquee_forever"
                 android:scrollHorizontally="true"
-                android:selected="true"
                 android:alpha="0.6"
                 android:singleLine="true"
                 style="@style/TextAppearance.Material3.BodySmall" />

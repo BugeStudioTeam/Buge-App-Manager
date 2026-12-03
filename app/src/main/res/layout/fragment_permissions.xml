@@ -192,7 +192,6 @@
                     android:ellipsize="marquee"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
-                    android:selected="true"
                     android:singleLine="true"
                     style="@style/TextAppearance.Material3.LabelLarge" />
 
@@ -236,7 +235,6 @@
                     android:ellipsize="marquee"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
-                    android:selected="true"
                     android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -252,7 +250,6 @@
                     android:ellipsize="marquee"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
-                    android:selected="true"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -305,7 +302,6 @@
                 android:ellipsize="marquee"
                 android:marqueeRepeatLimit="marquee_forever"
                 android:scrollHorizontally="true"
-                android:selected="true"
                 android:singleLine="true"
                 style="@style/TextAppearance.Material3.BodyLarge"
                 android:alpha="0.5" />

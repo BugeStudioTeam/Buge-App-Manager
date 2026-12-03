@@ -61,7 +61,6 @@
                     android:ellipsize="marquee"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
-                    android:selected="true"
                     style="@style/TextAppearance.Material3.HeadlineSmall" />
 
                 <TextView
@@ -75,7 +74,6 @@
                     android:ellipsize="marquee"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
-                    android:selected="true"
                     style="@style/TextAppearance.Material3.BodyMedium"
                     android:alpha="0.7" />
 
@@ -90,7 +88,6 @@
                     android:ellipsize="marquee"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
-                    android:selected="true"
                     style="@style/TextAppearance.Material3.LabelMedium"
                     android:alpha="0.7" />
 
@@ -124,7 +121,6 @@
                         android:ellipsize="marquee"
                         android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
-                        android:selected="true"
                         android:textColor="?attr/colorOnPrimary"
                         app:backgroundTint="?attr/colorPrimary"
                         android:background="@drawable/bg_setting_item_top_left_large" />
@@ -143,7 +139,6 @@
                         android:ellipsize="marquee"
                         android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
-                        android:selected="true"
                         android:textColor="?attr/colorOnSecondaryContainer"
                         app:backgroundTint="?attr/colorSecondaryContainer"
                         android:background="@drawable/bg_setting_item_top_right_large" />
@@ -171,7 +166,6 @@
                         android:ellipsize="marquee"
                         android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
-                        android:selected="true"
                         android:textColor="?attr/colorOnErrorContainer"
                         app:backgroundTint="?attr/colorErrorContainer"
                         android:background="@drawable/bg_setting_item_all_small" />
@@ -190,7 +184,6 @@
                         android:ellipsize="marquee"
                         android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
-                        android:selected="true"
                         android:textColor="?attr/colorOnErrorContainer"
                         app:backgroundTint="?attr/colorErrorContainer"
                         android:background="@drawable/bg_setting_item_all_small" />
@@ -217,7 +210,6 @@
                         android:ellipsize="marquee"
                         android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
-                        android:selected="true"
                         android:textColor="?attr/colorOnSecondaryContainer"
                         app:backgroundTint="?attr/colorSecondaryContainer"
                         android:background="@drawable/bg_setting_item_bottom_left_large" />
@@ -236,7 +228,6 @@
                         android:ellipsize="marquee"
                         android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
-                        android:selected="true"
                         android:textColor="?attr/colorOnPrimaryContainer"
                         app:backgroundTint="?attr/colorPrimaryContainer"
                         android:background="@drawable/bg_setting_item_bottom_right_large" />
@@ -267,7 +258,6 @@
                         android:ellipsize="marquee"
                         android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
-                        android:selected="true"
                         style="@style/TextAppearance.Material3.TitleMedium"
                         android:layout_marginBottom="8dp" />
 
@@ -311,7 +301,6 @@
                             android:ellipsize="marquee"
                             android:marqueeRepeatLimit="marquee_forever"
                             android:scrollHorizontally="true"
-                            android:selected="true"
                             style="@style/TextAppearance.Material3.TitleMedium" />
 
                         <TextView
@@ -324,7 +313,6 @@
                             android:ellipsize="marquee"
                             android:marqueeRepeatLimit="marquee_forever"
                             android:scrollHorizontally="true"
-                            android:selected="true"
                             style="@style/TextAppearance.Material3.LabelMedium" />
 
                     </LinearLayout>

@@ -122,7 +122,6 @@
             android:ellipsize="marquee"
             android:marqueeRepeatLimit="marquee_forever"
             android:scrollHorizontally="true"
-            android:selected="true"
             android:alpha="0.5"
             style="@style/TextAppearance.Material3.BodyMedium" />
 

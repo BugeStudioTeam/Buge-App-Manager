@@ -34,7 +34,6 @@
             android:ellipsize="marquee"
             android:marqueeRepeatLimit="marquee_forever"
             android:scrollHorizontally="true"
-            android:selected="true"
             android:singleLine="true"
             style="@style/TextAppearance.Material3.BodyMedium" />
 
@@ -46,7 +45,6 @@
             android:ellipsize="marquee"
             android:marqueeRepeatLimit="marquee_forever"
             android:scrollHorizontally="true"
-            android:selected="true"
             android:singleLine="true"
             android:alpha="0.5"
             style="@style/TextAppearance.Material3.LabelSmall" />
@@ -67,7 +65,6 @@
         android:ellipsize="marquee"
         android:marqueeRepeatLimit="marquee_forever"
         android:scrollHorizontally="true"
-        android:selected="true"
         app:iconPadding="0dp" />
 
 </LinearLayout>

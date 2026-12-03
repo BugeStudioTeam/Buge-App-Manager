@@ -62,6 +62,7 @@ class AppDetailActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAppDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.isSelected = true
 
         packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME) ?: run {
             finish()
@@ -1240,6 +1241,7 @@ class AppDetailActivity : BaseActivity() {
 
     private fun addInfoRow(label: String, value: String) {
         val row = LayoutInflater.from(this).inflate(R.layout.item_info_row, binding.infoContainer, false)
+        row.isSelected = true
         row.findViewById<TextView>(R.id.label).text = label
         row.findViewById<TextView>(R.id.value).text = value
         binding.infoContainer.addView(row)

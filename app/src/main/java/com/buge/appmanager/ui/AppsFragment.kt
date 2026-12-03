@@ -93,6 +93,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.root.isSelected = true
 
         isTabletMode = isLargeScreen()
 

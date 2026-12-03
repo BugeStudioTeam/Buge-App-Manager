@@ -55,11 +55,16 @@
 
                 <TextView
                     android:id="@+id/app_name"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:textStyle="bold"
                     android:maxLines="1"
-                    android:ellipsize="end"
+                    android:ellipsize="marquee"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:selected="true"
+                    android:singleLine="true"
                     style="@style/TextAppearance.Material3.BodyMedium"
                     android:transitionName="appName" />
 
@@ -82,11 +87,15 @@
 
             <TextView
                 android:id="@+id/package_name"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:maxLines="1"
-                android:ellipsize="end"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:selected="true"
                 android:alpha="0.6"
+                android:singleLine="true"
                 android:layout_marginTop="2dp"
                 style="@style/TextAppearance.Material3.LabelSmall"
                 android:transitionName="packageName" />
@@ -100,6 +109,12 @@
             android:layout_height="wrap_content"
             android:clickable="true"
             android:focusable="true"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:scrollHorizontally="true"
+            android:selected="true"
             android:transitionName="statusChip"
             app:chipStrokeWidth="0dp"
             app:chipMinTouchTargetSize="0dp"

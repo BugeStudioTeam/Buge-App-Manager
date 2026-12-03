@@ -79,6 +79,7 @@ class AppsAdapter(
     }
 
     override fun onBindViewHolder(holder: AppViewHolder, position: Int) {
+        holder.itemView.isSelected = true
         holder.bind(getItem(position))
         applyItemBackground(holder, position)
         setupItemClickListeners(holder, position)

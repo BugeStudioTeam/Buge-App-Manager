@@ -32,6 +32,7 @@ class ActivitiesAppAdapter(
     }
 
     override fun onBindViewHolder(holder: AppViewHolder, position: Int) {
+        holder.itemView.isSelected = true
         holder.bind(items[position])
         
         // Set corner radius based on position

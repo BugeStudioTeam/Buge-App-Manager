@@ -77,6 +77,7 @@ class AppPermissionAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.itemView.isSelected = true
         holder.bind(getItem(position))
 
         val container = holder.itemView.findViewById<FrameLayout>(R.id.item_container)

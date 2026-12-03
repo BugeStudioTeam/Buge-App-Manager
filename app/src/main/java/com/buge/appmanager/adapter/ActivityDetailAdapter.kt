@@ -31,6 +31,7 @@ class ActivityDetailAdapter(
 
     override fun onBindViewHolder(holder: ActivityViewHolder, position: Int) {
         val activity = getItem(position)
+        holder.itemView.isSelected = true
         holder.bind(activity)
         updateItemBackground(holder, position)
 

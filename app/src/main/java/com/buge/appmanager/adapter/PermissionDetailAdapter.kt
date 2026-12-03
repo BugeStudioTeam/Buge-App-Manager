@@ -90,6 +90,7 @@ class PermissionDetailAdapter(
                 "android.permission.SYSTEM_ALERT_WINDOW" -> "Display Over Other Apps"
                 "android.permission.REQUEST_INSTALL_PACKAGES" -> "Install Unknown Apps"
                 "android.permission.WRITE_SETTINGS" -> "Modify System Settings"
+                "android.permission.READ_CLIPBOARD" -> "Clipboard"
                 else -> permission.substringAfterLast(".").replace("_", " ").lowercase()
                     .split(" ").joinToString(" ") { it.replaceFirstChar { c -> c.uppercase() } }
             }

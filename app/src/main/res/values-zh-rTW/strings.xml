@@ -258,6 +258,7 @@
     <string name="perm_body_sensors">身體感測器</string>
     <string name="perm_notifications">通知</string>
     <string name="perm_vibrate">震動</string>
+    <string name="perm_clipboard">剪貼簿</string>
     <string name="perm_overlay">顯示在其他應用程式上層</string>
     <string name="perm_install_unknown">安裝未知應用程式</string>
     <string name="perm_install_unknown_desc">允許應用程式安裝 APK 套件，本機更新選項需要此權限</string>

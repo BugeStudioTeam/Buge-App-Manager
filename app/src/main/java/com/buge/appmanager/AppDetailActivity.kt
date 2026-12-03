@@ -402,6 +402,7 @@ class AppDetailActivity : BaseActivity() {
             "android.permission.SYSTEM_ALERT_WINDOW" -> "Display Over Other Apps"
             "android.permission.REQUEST_INSTALL_PACKAGES" -> "Install Unknown Apps"
             "android.permission.WRITE_SETTINGS" -> "Modify System Settings"
+            "android.permission.READ_CLIPBOARD" -> "Clipboard"
             else -> {
                 val shortName = permission.substringAfterLast(".")
                 shortName.replace("_", " ").lowercase().split(" ").joinToString(" ") {

@@ -258,6 +258,7 @@
     <string name="perm_body_sensors">生体センサー</string>
     <string name="perm_notifications">通知</string>
     <string name="perm_vibrate">振動</string>
+    <string name="perm_clipboard">クリップボード</string>
     <string name="perm_overlay">他のアプリの上に表示</string>
     <string name="perm_install_unknown">不明なアプリをインストール</string>
     <string name="perm_install_unknown_desc">アプリが APK パッケージをインストールできるようにします。ローカル更新オプションに必要です</string>

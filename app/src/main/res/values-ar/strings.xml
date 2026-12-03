@@ -258,6 +258,7 @@
     <string name="perm_body_sensors">أجهزة استشعار الجسم</string>
     <string name="perm_notifications">الإشعارات</string>
     <string name="perm_vibrate">الاهتزاز</string>
+    <string name="perm_clipboard">الحافظة</string>
     <string name="perm_overlay">العرض فوق التطبيقات الأخرى</string>
     <string name="perm_install_unknown">تثبيت تطبيقات غير معروفة</string>
     <string name="perm_install_unknown_desc">يسمح للتطبيق بتثبيت حزم APK، مطلوب لخيار التحديث المحلي</string>

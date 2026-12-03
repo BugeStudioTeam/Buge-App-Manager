@@ -123,6 +123,13 @@
                     android:text="@string/perm_vibrate" />
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_clipboard"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perm_clipboard" />
+
+                <com.google.android.material.chip.Chip
                     android:id="@+id/chip_overlay"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"

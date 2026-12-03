@@ -26,6 +26,7 @@ class PermissionDetailAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.itemView.isSelected = true
         holder.bind(getItem(position))
     }
 

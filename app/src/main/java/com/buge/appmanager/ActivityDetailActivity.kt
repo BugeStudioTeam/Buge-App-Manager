@@ -55,6 +55,7 @@ class ActivityDetailActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.isSelected = true
 
         packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME) ?: run {
             finish()

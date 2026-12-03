@@ -31,7 +31,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:ellipsize="end"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:scrollHorizontally="true"
+            android:selected="true"
+            android:singleLine="true"
             style="@style/TextAppearance.Material3.BodyMedium" />
 
         <TextView
@@ -39,7 +43,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:ellipsize="end"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:scrollHorizontally="true"
+            android:selected="true"
+            android:singleLine="true"
             android:alpha="0.5"
             style="@style/TextAppearance.Material3.LabelSmall" />
 
@@ -55,7 +63,11 @@
         android:paddingHorizontal="12dp"
         android:textSize="12sp"
         android:maxLines="1"
-        android:ellipsize="end"
+        android:singleLine="true"
+        android:ellipsize="marquee"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:scrollHorizontally="true"
+        android:selected="true"
         app:iconPadding="0dp" />
 
 </LinearLayout>

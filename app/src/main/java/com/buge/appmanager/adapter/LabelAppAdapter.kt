@@ -74,6 +74,7 @@ class LabelAppAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.itemView.isSelected = true
         val item = items[position]
         holder.bind(item, selectionMode)
         applyItemBackground(holder, position)

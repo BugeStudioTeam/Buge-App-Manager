@@ -228,7 +228,8 @@
     <string name="storage_data">データ</string>
     <string name="storage_total">合計</string>
     <string name="storage_unknown">不明</string>
-    <string name="installer_app">インストーラーアプリ</string>
+    <string name="installer_app">インストーラー</string>
+    <string name="none">なし</string>
 
     <!-- App Detail Activity Strings -->
     <string name="removed_from_favorites">お気に入りから削除しました</string>

@@ -723,26 +723,11 @@ class AppDetailFragment : Fragment() {
                 getString(R.string.enable_app)
             }
 
-            binding.infoContainer.removeAllViews()
-            val currentLocale = getCurrentLocale()
-            val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", currentLocale)
-            addInfoRow(getString(R.string.install_date), dateFormat.format(Date(app.installTime)))
-            addInfoRow(getString(R.string.update_date), dateFormat.format(Date(app.updateTime)))
-            addInfoRow(getString(R.string.target_sdk), "API ${app.targetSdkVersion}")
-            addInfoRow(getString(R.string.min_sdk), "API ${app.minSdkVersion}")
-            addInfoRow(getString(R.string.package_name), app.packageName)
+            renderInfoRows()
+        }
 
-            val storageInfo = viewModel.storageInfo.value
-            if (storageInfo != null) {
-                addInfoRow(getString(R.string.storage_app), formatFileSize(storageInfo.totalSize))
-            } else {
-                addInfoRow(getString(R.string.storage_app), getString(R.string.storage_unknown))
-            }
-
-            val installer = viewModel.installerAppName.value
-            if (!installer.isNullOrEmpty()) {
-                addInfoRow(getString(R.string.installer_app), installer)
-            }
+        viewModel.installerAppName.observe(viewLifecycleOwner) {
+            renderInfoRows()
         }
 
         viewModel.permissions.observe(viewLifecycleOwner) { perms ->
@@ -793,20 +778,26 @@ class AppDetailFragment : Fragment() {
         }
     }
 
+    private fun renderInfoRows() {
+        val app = viewModel.appInfo.value ?: return
+        binding.infoContainer.removeAllViews()
+        val currentLocale = getCurrentLocale()
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", currentLocale)
+        addInfoRow(getString(R.string.install_date), dateFormat.format(Date(app.installTime)))
+        addInfoRow(getString(R.string.update_date), dateFormat.format(Date(app.updateTime)))
+        addInfoRow(getString(R.string.target_sdk), "API ${app.targetSdkVersion}")
+        addInfoRow(getString(R.string.min_sdk), "API ${app.minSdkVersion}")
+        addInfoRow(getString(R.string.package_name), app.packageName)
+        val installer = viewModel.installerAppName.value?.takeIf { it.isNotBlank() }
+            ?: getString(R.string.none)
+        addInfoRow(getString(R.string.installer_app), installer)
+    }
+
     private fun addInfoRow(label: String, value: String) {
         val row = LayoutInflater.from(requireContext()).inflate(R.layout.item_info_row, binding.infoContainer, false)
         MarqueeHelper.apply(row)
         row.findViewById<TextView>(R.id.label).text = label
         row.findViewById<TextView>(R.id.value).text = value
         binding.infoContainer.addView(row)
-    }
-
-    private fun formatFileSize(size: Long): String {
-        return when {
-            size < 1024 -> "$size B"
-            size < 1024 * 1024 -> String.format("%.2f KB", size / 1024.0)
-            size < 1024 * 1024 * 1024 -> String.format("%.2f MB", size / (1024.0 * 1024.0))
-            else -> String.format("%.2f GB", size / (1024.0 * 1024.0 * 1024.0))
-        }
     }
 }

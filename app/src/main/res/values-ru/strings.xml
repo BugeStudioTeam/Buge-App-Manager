@@ -229,6 +229,7 @@
     <string name="storage_total">Всего</string>
     <string name="storage_unknown">Неизвестно</string>
     <string name="installer_app">Установщик</string>
+    <string name="none">Нет</string>
 
     <!-- App Detail Activity Strings -->
     <string name="removed_from_favorites">Удалено из избранного</string>

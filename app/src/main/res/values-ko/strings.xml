@@ -228,7 +228,8 @@
     <string name="storage_data">데이터</string>
     <string name="storage_total">합계</string>
     <string name="storage_unknown">알 수 없음</string>
-    <string name="installer_app">설치 프로그램 앱</string>
+    <string name="installer_app">설치 프로그램</string>
+    <string name="none">없음</string>
 
     <!-- App Detail Activity Strings -->
     <string name="removed_from_favorites">즐겨찾기에서 제거됨</string>

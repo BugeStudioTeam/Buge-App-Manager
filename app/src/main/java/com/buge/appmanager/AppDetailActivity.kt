@@ -1097,15 +1097,6 @@ class AppDetailActivity : BaseActivity() {
         binding.permissionsRecycler.adapter = permAdapter
     }
 
-    private fun formatFileSize(size: Long): String {
-        return when {
-            size < 1024 -> "$size B"
-            size < 1024 * 1024 -> String.format("%.2f KB", size / 1024.0)
-            size < 1024 * 1024 * 1024 -> String.format("%.2f MB", size / (1024.0 * 1024.0))
-            else -> String.format("%.2f GB", size / (1024.0 * 1024.0 * 1024.0))
-        }
-    }
-
     private fun observeViewModel() {
         viewModel.appInfo.observe(this) { app ->
             app ?: return@observe
@@ -1129,26 +1120,7 @@ class AppDetailActivity : BaseActivity() {
                 getString(R.string.enable_app)
             }
 
-            binding.infoContainer.removeAllViews()
-            val currentLocale = getCurrentLocale()
-            val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", currentLocale)
-            addInfoRow(getString(R.string.install_date), dateFormat.format(Date(app.installTime)))
-            addInfoRow(getString(R.string.update_date), dateFormat.format(Date(app.updateTime)))
-            addInfoRow(getString(R.string.target_sdk), "API ${app.targetSdkVersion}")
-            addInfoRow(getString(R.string.min_sdk), "API ${app.minSdkVersion}")
-            addInfoRow(getString(R.string.package_name), app.packageName)
-
-            val storageInfo = viewModel.storageInfo.value
-            if (storageInfo != null) {
-                addInfoRow(getString(R.string.storage_app), formatFileSize(storageInfo.totalSize))
-            } else {
-                addInfoRow(getString(R.string.storage_app), getString(R.string.storage_unknown))
-            }
-
-            val installer = viewModel.installerAppName.value
-            if (!installer.isNullOrEmpty()) {
-                addInfoRow(getString(R.string.installer_app), installer)
-            }
+            renderInfoRows()
         }
 
         viewModel.permissions.observe(this) { perms ->
@@ -1180,55 +1152,28 @@ class AppDetailActivity : BaseActivity() {
             }
         }
 
-        viewModel.storageInfo.observe(this) { storageInfo ->
-            viewModel.appInfo.value?.let { app ->
-                val currentApp = viewModel.appInfo.value
-                if (currentApp != null) {
-                    binding.infoContainer.removeAllViews()
-                    val currentLocale = getCurrentLocale()
-                    val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", currentLocale)
-                    addInfoRow(getString(R.string.install_date), dateFormat.format(Date(currentApp.installTime)))
-                    addInfoRow(getString(R.string.update_date), dateFormat.format(Date(currentApp.updateTime)))
-                    addInfoRow(getString(R.string.target_sdk), "API ${currentApp.targetSdkVersion}")
-                    addInfoRow(getString(R.string.min_sdk), "API ${currentApp.minSdkVersion}")
-                    addInfoRow(getString(R.string.package_name), currentApp.packageName)
-                    if (storageInfo != null) {
-                        addInfoRow(getString(R.string.storage_app), formatFileSize(storageInfo.totalSize))
-                    } else {
-                        addInfoRow(getString(R.string.storage_app), getString(R.string.storage_unknown))
-                    }
-                    val installer = viewModel.installerAppName.value
-                    if (!installer.isNullOrEmpty()) {
-                        addInfoRow(getString(R.string.installer_app), installer)
-                    }
-                }
-            }
+        viewModel.storageInfo.observe(this) {
+            renderInfoRows()
         }
 
-        viewModel.installerAppName.observe(this) { installerName ->
-            viewModel.appInfo.value?.let { app ->
-                val currentApp = viewModel.appInfo.value
-                if (currentApp != null) {
-                    binding.infoContainer.removeAllViews()
-                    val currentLocale = getCurrentLocale()
-                    val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", currentLocale)
-                    addInfoRow(getString(R.string.install_date), dateFormat.format(Date(currentApp.installTime)))
-                    addInfoRow(getString(R.string.update_date), dateFormat.format(Date(currentApp.updateTime)))
-                    addInfoRow(getString(R.string.target_sdk), "API ${currentApp.targetSdkVersion}")
-                    addInfoRow(getString(R.string.min_sdk), "API ${currentApp.minSdkVersion}")
-                    addInfoRow(getString(R.string.package_name), currentApp.packageName)
-                    val storageInfo = viewModel.storageInfo.value
-                    if (storageInfo != null) {
-                        addInfoRow(getString(R.string.storage_app), formatFileSize(storageInfo.totalSize))
-                    } else {
-                        addInfoRow(getString(R.string.storage_app), getString(R.string.storage_unknown))
-                    }
-                    if (!installerName.isNullOrEmpty()) {
-                        addInfoRow(getString(R.string.installer_app), installerName)
-                    }
-                }
-            }
+        viewModel.installerAppName.observe(this) {
+            renderInfoRows()
         }
+    }
+
+    private fun renderInfoRows() {
+        val app = viewModel.appInfo.value ?: return
+        binding.infoContainer.removeAllViews()
+        val currentLocale = getCurrentLocale()
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", currentLocale)
+        addInfoRow(getString(R.string.install_date), dateFormat.format(Date(app.installTime)))
+        addInfoRow(getString(R.string.update_date), dateFormat.format(Date(app.updateTime)))
+        addInfoRow(getString(R.string.target_sdk), "API ${app.targetSdkVersion}")
+        addInfoRow(getString(R.string.min_sdk), "API ${app.minSdkVersion}")
+        addInfoRow(getString(R.string.package_name), app.packageName)
+        val installer = viewModel.installerAppName.value?.takeIf { it.isNotBlank() }
+            ?: getString(R.string.none)
+        addInfoRow(getString(R.string.installer_app), installer)
     }
 
     private fun getCurrentLocale(): Locale {

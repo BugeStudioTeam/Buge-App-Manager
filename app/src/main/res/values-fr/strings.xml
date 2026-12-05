@@ -228,7 +228,8 @@
     <string name="storage_data">Données</string>
     <string name="storage_total">Total</string>
     <string name="storage_unknown">Inconnu</string>
-    <string name="installer_app">Application d\'installation</string>
+    <string name="installer_app">Programme d\'installation</string>
+    <string name="none">Aucun</string>
 
     <!-- App Detail Activity Strings -->
     <string name="removed_from_favorites">Retirée des favoris</string>

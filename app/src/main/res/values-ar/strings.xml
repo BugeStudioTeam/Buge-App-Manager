@@ -228,7 +228,8 @@
     <string name="storage_data">البيانات</string>
     <string name="storage_total">الإجمالي</string>
     <string name="storage_unknown">غير معروف</string>
-    <string name="installer_app">تطبيق التثبيت</string>
+    <string name="installer_app">المثبّت</string>
+    <string name="none">لا يوجد</string>
 
     <!-- App Detail Activity Strings -->
     <string name="removed_from_favorites">تمت الإزالة من المفضلة</string>

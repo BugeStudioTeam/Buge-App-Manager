@@ -227,7 +227,8 @@
     <string name="storage_data">Veri</string>
     <string name="storage_total">Toplam</string>
     <string name="storage_unknown">Bilinmiyor</string>
-    <string name="installer_app">Yükleyici Uygulama</string>
+    <string name="installer_app">Yükleyici</string>
+    <string name="none">Yok</string>
 
     <!-- App Detail Activity Strings -->
     <string name="removed_from_favorites">Favorilerden kaldırıldı</string>

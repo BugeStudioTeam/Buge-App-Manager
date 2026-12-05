@@ -228,7 +228,8 @@
     <string name="storage_data">資料</string>
     <string name="storage_total">總計</string>
     <string name="storage_unknown">未知</string>
-    <string name="installer_app">安裝程式</string>
+    <string name="installer_app">安裝者</string>
+    <string name="none">無</string>
 
     <!-- App Detail Activity Strings -->
     <string name="removed_from_favorites">已從收藏中移除</string>

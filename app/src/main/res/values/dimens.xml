@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Copyright (C) 2026 Buge Studio -->
+<resources>
+    <dimen name="nav_rail_width">80dp</dimen>
+    <dimen name="nav_label_width">64dp</dimen>
+</resources>

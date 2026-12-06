@@ -24,7 +24,7 @@
     <!-- NavigationRail (visible on large/tablet devices) -->
     <com.google.android.material.navigationrail.NavigationRailView
         android:id="@+id/nav_rail"
-        android:layout_width="wrap_content"
+        android:layout_width="@dimen/nav_rail_width"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:visibility="gone"

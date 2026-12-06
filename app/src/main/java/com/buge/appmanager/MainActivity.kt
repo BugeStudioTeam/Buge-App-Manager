@@ -11,8 +11,10 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.TextUtils
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -187,7 +189,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun getNavigationRailWidth(): Int {
-        return (72 * resources.displayMetrics.density).toInt()
+        return resources.getDimensionPixelSize(R.dimen.nav_rail_width)
     }
 
     private fun isRtl(): Boolean {
@@ -313,6 +315,26 @@ class MainActivity : BaseActivity() {
             NavigationRailView.LABEL_VISIBILITY_SELECTED
         } else {
             NavigationRailView.LABEL_VISIBILITY_LABELED
+        }
+
+        binding.bottomNav.post { applyMarqueeToNavLabels(binding.bottomNav) }
+        binding.navRail.post { applyMarqueeToNavLabels(binding.navRail) }
+    }
+
+    private fun applyMarqueeToNavLabels(view: View) {
+        if (view is TextView) {
+            val width = resources.getDimensionPixelSize(R.dimen.nav_label_width)
+            view.ellipsize = TextUtils.TruncateAt.MARQUEE
+            view.isSingleLine = true
+            view.maxLines = 1
+            view.marqueeRepeatLimit = -1
+            view.isSelected = true
+            view.minWidth = width
+            view.maxWidth = width
+        } else if (view is ViewGroup) {
+            for (index in 0 until view.childCount) {
+                applyMarqueeToNavLabels(view.getChildAt(index))
+            }
         }
     }
 

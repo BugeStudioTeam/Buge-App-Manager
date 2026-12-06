@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.TextUtils
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -331,6 +332,13 @@ class MainActivity : BaseActivity() {
             view.isSelected = true
             view.minWidth = width
             view.maxWidth = width
+            val textWidth = view.paint.measureText(view.text?.toString() ?: "")
+            val availableWidth = width - view.paddingLeft - view.paddingRight
+            view.gravity = if (textWidth <= availableWidth) {
+                Gravity.CENTER
+            } else {
+                Gravity.START or Gravity.CENTER_VERTICAL
+            }
         } else if (view is ViewGroup) {
             for (index in 0 until view.childCount) {
                 applyMarqueeToNavLabels(view.getChildAt(index))

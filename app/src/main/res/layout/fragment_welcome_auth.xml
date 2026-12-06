@@ -37,8 +37,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_setting_item_single">
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/bg_setting_item_top">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -54,15 +54,15 @@
 
                     <ImageView
                         android:id="@+id/shizuku_icon"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginEnd="16dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:src="@drawable/ic_shield"
-                        app:tint="?attr/colorOnSurfaceVariant" />
+                        app:tint="?attr/colorPrimary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -71,7 +71,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/shizuku_title"
-                            android:textAppearance="?attr/textAppearanceBodyLarge" />
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/shizuku_status_text"
@@ -95,14 +96,11 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_request_auth"
-                    style="@style/Widget.Material3.Button.TonalButton.Icon"
+                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/shizuku_request_auth"
-                    app:cornerRadius="20dp"
-                    app:icon="@drawable/ic_shield_badge"
-                    app:iconGravity="textStart" />
+                    android:text="@string/shizuku_request_auth" />
 
             </LinearLayout>
 
@@ -113,8 +111,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_setting_item_single"
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/bg_setting_item_middle"
             android:clickable="true"
             android:focusable="true">
 
@@ -153,6 +151,65 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:singleLine="true"
+                        android:textAppearance="?attr/textAppearanceBodySmall" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:alpha="0.4"
+                    android:src="@drawable/ic_arrow_forward" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/optional_permissions_item"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_setting_item_bottom"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="16dp"
+                    android:src="@drawable/ic_security"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pref_optional_permissions"
+                        android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:alpha="0.6"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/pref_optional_permissions_summary"
                         android:textAppearance="?attr/textAppearanceBodySmall" />
 
                 </LinearLayout>

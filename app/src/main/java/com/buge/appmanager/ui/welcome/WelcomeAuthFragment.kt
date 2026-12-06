@@ -6,6 +6,7 @@ package com.buge.appmanager.ui.welcome
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.buge.appmanager.OptionalPermissionsActivity
 import com.buge.appmanager.R
 import com.buge.appmanager.adb.AdbShellScriptGenerator
 import com.buge.appmanager.databinding.FragmentWelcomeAuthBinding
@@ -40,14 +42,18 @@ class WelcomeAuthFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        CornerPressAnimator.apply(binding.authStatusCard, 24f, 24f)
-        CornerPressAnimator.apply(binding.authModeItem, 24f, 24f)
+        CornerPressAnimator.apply(binding.authStatusCard, 24f, 4f)
+        CornerPressAnimator.apply(binding.authModeItem, 4f, 4f)
+        CornerPressAnimator.apply(binding.optionalPermissionsItem, 4f, 24f)
 
         updateAuthModeDisplay()
         updateAuthStatus()
 
         binding.authModeItem.setOnClickListener {
             showAuthModeDialog()
+        }
+        binding.optionalPermissionsItem.setOnClickListener {
+            startActivity(Intent(requireContext(), OptionalPermissionsActivity::class.java))
         }
     }
 
@@ -183,9 +189,6 @@ class WelcomeAuthFragment : Fragment() {
             binding.shizukuDesc.text = descText
             binding.btnRequestAuth.isEnabled = buttonEnabled
             binding.btnRequestAuth.text = buttonText
-            binding.btnRequestAuth.setIconResource(
-                if (buttonEnabled) R.drawable.ic_shield_badge else R.drawable.ic_check
-            )
             binding.btnRequestAuth.setOnClickListener {
                 when {
                     isRootMode -> {

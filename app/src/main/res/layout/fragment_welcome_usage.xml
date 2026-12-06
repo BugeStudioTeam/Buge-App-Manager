@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <!-- Copyright (C) 2026 Buge Studio -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
@@ -27,9 +28,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginBottom="16dp"
+            android:alpha="0.6"
             android:text="@string/welcome_usage_subtitle"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:alpha="0.6" />
+            android:textAppearance="?attr/textAppearanceBodySmall" />
 
         <FrameLayout
             android:id="@+id/theme_item"
@@ -44,16 +45,17 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="16dp">
 
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_theme"
-                    android:layout_marginEnd="16dp" />
+                    app:tint="?attr/colorOnSurfaceVariant" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -72,6 +74,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:alpha="0.6"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
                         android:textAppearance="?attr/textAppearanceBodySmall" />
 
                 </LinearLayout>
@@ -79,8 +84,8 @@
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:src="@drawable/ic_arrow_forward"
-                    android:alpha="0.4" />
+                    android:alpha="0.4"
+                    android:src="@drawable/ic_arrow_forward" />
 
             </LinearLayout>
 
@@ -99,16 +104,17 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="16dp">
 
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_language"
-                    android:layout_marginEnd="16dp" />
+                    app:tint="?attr/colorOnSurfaceVariant" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -127,6 +133,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:alpha="0.6"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
                         android:textAppearance="?attr/textAppearanceBodySmall" />
 
                 </LinearLayout>
@@ -134,8 +143,8 @@
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:src="@drawable/ic_arrow_forward"
-                    android:alpha="0.4" />
+                    android:alpha="0.4"
+                    android:src="@drawable/ic_arrow_forward" />
 
             </LinearLayout>
 
@@ -154,16 +163,17 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="16dp">
 
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_home_page"
-                    android:layout_marginEnd="16dp" />
+                    app:tint="?attr/colorOnSurfaceVariant" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -182,6 +192,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:alpha="0.6"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
                         android:textAppearance="?attr/textAppearanceBodySmall" />
 
                 </LinearLayout>
@@ -189,8 +202,8 @@
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:src="@drawable/ic_arrow_forward"
-                    android:alpha="0.4" />
+                    android:alpha="0.4"
+                    android:src="@drawable/ic_arrow_forward" />
 
             </LinearLayout>
 
@@ -198,4 +211,4 @@
 
     </LinearLayout>
 
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import com.buge.appmanager.R
 import com.buge.appmanager.WelcomeActivity
+import com.buge.appmanager.util.CornerPressAnimator
 import com.buge.appmanager.util.LocaleManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -36,13 +37,18 @@ class WelcomeUsageFragment : Fragment() {
         languageValue = view.findViewById(R.id.language_value)
         defaultPageValue = view.findViewById(R.id.default_page_value)
 
+        CornerPressAnimator.apply(view.findViewById<View>(R.id.theme_item), 24f, 4f)
+        CornerPressAnimator.apply(view.findViewById<View>(R.id.language_item), 4f, 4f)
+        CornerPressAnimator.apply(view.findViewById<View>(R.id.default_page_item), 4f, 24f)
+
+        val welcome = activity as? WelcomeActivity
+        selectedTheme = welcome?.getSelectedTheme() ?: AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        selectedLanguage = welcome?.getSelectedLanguage() ?: ""
+        selectedDefaultPage = welcome?.getSelectedDefaultPage() ?: "apps"
+
         updateThemeText()
         updateLanguageText()
         updateDefaultPageText()
-
-        (activity as? WelcomeActivity)?.onThemeChanged(selectedTheme)
-        (activity as? WelcomeActivity)?.onLanguageChanged(selectedLanguage)
-        (activity as? WelcomeActivity)?.onDefaultPageChanged(selectedDefaultPage)
 
         view.findViewById<View>(R.id.theme_item).setOnClickListener {
             showThemeDialog()

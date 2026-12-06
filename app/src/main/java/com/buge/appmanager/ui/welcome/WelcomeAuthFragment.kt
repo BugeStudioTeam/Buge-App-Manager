@@ -6,6 +6,7 @@ package com.buge.appmanager.ui.welcome
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,11 +14,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.buge.appmanager.OptionalPermissionsActivity
 import com.buge.appmanager.R
 import com.buge.appmanager.adb.AdbShellScriptGenerator
 import com.buge.appmanager.databinding.FragmentWelcomeAuthBinding
 import com.buge.appmanager.dhizuku.DhizukuManager
 import com.buge.appmanager.shizuku.ShizukuManager
+import com.buge.appmanager.util.CornerPressAnimator
 import com.buge.appmanager.util.PreferencesManager
 import com.buge.appmanager.util.SnackbarHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -39,11 +42,18 @@ class WelcomeAuthFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        CornerPressAnimator.apply(binding.authStatusCard, 24f, 4f)
+        CornerPressAnimator.apply(binding.authModeItem, 4f, 4f)
+        CornerPressAnimator.apply(binding.optionalPermissionsItem, 4f, 24f)
+
         updateAuthModeDisplay()
         updateAuthStatus()
 
         binding.authModeItem.setOnClickListener {
             showAuthModeDialog()
+        }
+        binding.optionalPermissionsItem.setOnClickListener {
+            startActivity(Intent(requireContext(), OptionalPermissionsActivity::class.java))
         }
     }
 

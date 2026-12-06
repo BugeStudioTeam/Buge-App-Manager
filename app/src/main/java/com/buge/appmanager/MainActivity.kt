@@ -421,5 +421,7 @@ class MainActivity : BaseActivity() {
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)
             .commit()
+        binding.bottomNav.post { applyMarqueeToNavLabels(binding.bottomNav) }
+        binding.navRail.post { applyMarqueeToNavLabels(binding.navRail) }
     }
 }

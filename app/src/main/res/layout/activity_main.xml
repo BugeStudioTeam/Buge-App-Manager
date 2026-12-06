@@ -32,7 +32,9 @@
         android:paddingBottom="0dp"
         app:menu="@menu/bottom_nav_menu"
         app:labelVisibilityMode="selected"
-        app:menuGravity="center" />
+        app:menuGravity="center"
+        app:itemTextAppearanceActive="@style/TextAppearance.BugeAppManager.NavLabel.Active"
+        app:itemTextAppearanceInactive="@style/TextAppearance.BugeAppManager.NavLabel.Inactive" />
 
     <!-- BottomNavigation (visible on normal devices) -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
@@ -43,6 +45,8 @@
         app:labelVisibilityMode="labeled"
         android:elevation="8dp"
         app:menu="@menu/bottom_nav_menu"
+        app:itemTextAppearanceActive="@style/TextAppearance.BugeAppManager.NavLabel.Active"
+        app:itemTextAppearanceInactive="@style/TextAppearance.BugeAppManager.NavLabel.Inactive"
         android:layout_gravity="bottom" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

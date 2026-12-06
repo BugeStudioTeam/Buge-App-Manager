@@ -179,6 +179,9 @@ class WelcomeAuthFragment : Fragment() {
             binding.shizukuDesc.text = descText
             binding.btnRequestAuth.isEnabled = buttonEnabled
             binding.btnRequestAuth.text = buttonText
+            binding.btnRequestAuth.setIconResource(
+                if (buttonEnabled) R.drawable.ic_shield_badge else R.drawable.ic_check
+            )
             binding.btnRequestAuth.setOnClickListener {
                 when {
                     isRootMode -> {

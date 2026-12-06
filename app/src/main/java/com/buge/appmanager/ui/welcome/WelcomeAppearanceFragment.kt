@@ -55,14 +55,13 @@ class WelcomeAppearanceFragment : Fragment() {
             dynamicColorContainer.visibility = View.GONE
         }
 
-        dynamicColorSwitch.isChecked = false
-        hideNavSwitch.isChecked = false
-        activity?.onDynamicColorChanged(false)
-        activity?.onHideNavLabelsChanged(false)
-        activity?.onColorThemeChanged(ThemeManager.ColorTheme.DEFAULT)
+        dynamicColor = activity?.getSelectedDynamicColor() ?: false
+        hideNavLabels = activity?.getSelectedHideNavLabels() ?: false
+        selectedColorTheme = activity?.getSelectedColorTheme() ?: ThemeManager.ColorTheme.DEFAULT
 
-        updateColorThemeUI(false)
-        updateColorSelection()
+        dynamicColorSwitch.isChecked = dynamicColor
+        hideNavSwitch.isChecked = hideNavLabels
+        updateColorThemeUI(dynamicColor)
 
         dynamicColorSwitch.setOnCheckedChangeListener { _, isChecked ->
             dynamicColor = isChecked

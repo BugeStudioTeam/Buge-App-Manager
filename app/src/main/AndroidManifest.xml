@@ -47,7 +47,8 @@
             android:name=".WelcomeActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.BugeAppManager" />
+            android:theme="@style/Theme.BugeAppManager"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".AppDetailActivity"

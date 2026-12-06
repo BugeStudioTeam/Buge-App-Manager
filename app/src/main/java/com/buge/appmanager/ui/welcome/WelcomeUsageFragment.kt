@@ -36,13 +36,14 @@ class WelcomeUsageFragment : Fragment() {
         languageValue = view.findViewById(R.id.language_value)
         defaultPageValue = view.findViewById(R.id.default_page_value)
 
+        val welcome = activity as? WelcomeActivity
+        selectedTheme = welcome?.getSelectedTheme() ?: AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        selectedLanguage = welcome?.getSelectedLanguage() ?: ""
+        selectedDefaultPage = welcome?.getSelectedDefaultPage() ?: "apps"
+
         updateThemeText()
         updateLanguageText()
         updateDefaultPageText()
-
-        (activity as? WelcomeActivity)?.onThemeChanged(selectedTheme)
-        (activity as? WelcomeActivity)?.onLanguageChanged(selectedLanguage)
-        (activity as? WelcomeActivity)?.onDefaultPageChanged(selectedDefaultPage)
 
         view.findViewById<View>(R.id.theme_item).setOnClickListener {
             showThemeDialog()

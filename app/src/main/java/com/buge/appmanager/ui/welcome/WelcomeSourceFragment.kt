@@ -8,11 +8,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.RadioButton
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.buge.appmanager.R
 import com.buge.appmanager.WelcomeActivity
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.color.MaterialColors
 
 class WelcomeSourceFragment : Fragment() {
 
@@ -36,17 +36,27 @@ class WelcomeSourceFragment : Fragment() {
         val radioFdroid = view.findViewById<RadioButton>(R.id.radio_fdroid)
         val radioOther = view.findViewById<RadioButton>(R.id.radio_other)
 
-        val accent = ContextCompat.getColor(requireContext(), R.color.md_theme_primary)
-        val transparent = ContextCompat.getColor(requireContext(), android.R.color.transparent)
+        val accent = MaterialColors.getColor(view, com.google.android.material.R.attr.colorPrimary)
+        val selectedBackground = MaterialColors.getColor(view, com.google.android.material.R.attr.colorSecondaryContainer)
+        val defaultBackground = MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerLow)
+        val outline = MaterialColors.getColor(view, com.google.android.material.R.attr.colorOutlineVariant)
+
+        val cards = listOf(
+            "GitHub" to cardGithub,
+            "F-Droid" to cardFdroid,
+            "Other" to cardOther
+        )
 
         fun update(source: String) {
             selected = source
             radioGithub.isChecked = source == "GitHub"
             radioFdroid.isChecked = source == "F-Droid"
             radioOther.isChecked = source == "Other"
-            cardGithub.strokeColor = if (source == "GitHub") accent else transparent
-            cardFdroid.strokeColor = if (source == "F-Droid") accent else transparent
-            cardOther.strokeColor = if (source == "Other") accent else transparent
+            cards.forEach { (value, card) ->
+                val isSelected = value == source
+                card.strokeColor = if (isSelected) accent else outline
+                card.setCardBackgroundColor(if (isSelected) selectedBackground else defaultBackground)
+            }
             (activity as? WelcomeActivity)?.onSourceSelected(source)
         }
 
@@ -54,6 +64,6 @@ class WelcomeSourceFragment : Fragment() {
         cardFdroid.setOnClickListener { update("F-Droid") }
         cardOther.setOnClickListener { update("Other") }
 
-        update("GitHub")
+        update((activity as? WelcomeActivity)?.getSelectedSource() ?: "GitHub")
     }
 }

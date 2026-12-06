@@ -48,7 +48,7 @@ class WelcomeReadyFragment : Fragment() {
     }
 
     private fun addRow(container: LinearLayout, label: String, value: String) {
-        val row = LayoutInflater.from(requireContext()).inflate(R.layout.item_info_row, container, false)
+        val row = LayoutInflater.from(requireContext()).inflate(R.layout.item_welcome_summary, container, false)
         row.findViewById<TextView>(R.id.label).text = label
         row.findViewById<TextView>(R.id.value).text = value
         container.addView(row)

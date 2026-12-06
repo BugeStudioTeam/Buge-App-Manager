@@ -2,7 +2,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <!-- Copyright (C) 2026 Buge Studio -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
@@ -14,50 +13,33 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <FrameLayout
-            android:id="@+id/ready_hero"
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:contentDescription="@string/welcome_ready_title"
+            android:src="@drawable/ic_all_set" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/welcome_ready_title"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_setting_item_single">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="24dp">
-
-                <ImageView
-                    android:layout_width="112dp"
-                    android:layout_height="112dp"
-                    android:contentDescription="@string/welcome_ready_title"
-                    android:src="@drawable/ic_all_set" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:gravity="center"
-                    android:text="@string/welcome_ready_title"
-                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:gravity="center"
-                    android:alpha="0.7"
-                    android:text="@string/welcome_ready_subtitle"
-                    android:textAppearance="?attr/textAppearanceBodyMedium" />
-
-            </LinearLayout>
-
-        </FrameLayout>
+            android:layout_marginBottom="24dp"
+            android:alpha="0.7"
+            android:gravity="center"
+            android:text="@string/welcome_ready_subtitle"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -68,22 +50,13 @@
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="?attr/colorPrimary" />
 
-        <FrameLayout
-            android:id="@+id/summary_card"
+        <LinearLayout
+            android:id="@+id/summary_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
             android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_setting_item_single">
-
-            <LinearLayout
-                android:id="@+id/summary_container"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingVertical="8dp" />
-
-        </FrameLayout>
+            android:orientation="vertical" />
 
     </LinearLayout>
 

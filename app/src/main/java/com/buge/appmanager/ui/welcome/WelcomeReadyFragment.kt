@@ -13,7 +13,6 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import com.buge.appmanager.R
 import com.buge.appmanager.WelcomeActivity
-import com.buge.appmanager.util.CornerPressAnimator
 import com.buge.appmanager.util.LocaleManager
 import com.buge.appmanager.util.ThemeManager
 
@@ -25,8 +24,6 @@ class WelcomeReadyFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val view = inflater.inflate(R.layout.fragment_welcome_ready, container, false)
-        CornerPressAnimator.apply(view.findViewById<View>(R.id.ready_hero), 24f, 24f)
-        CornerPressAnimator.apply(view.findViewById<View>(R.id.summary_card), 24f, 24f)
         val summaryContainer = view.findViewById<LinearLayout>(R.id.summary_container)
 
         val activity = activity as? WelcomeActivity

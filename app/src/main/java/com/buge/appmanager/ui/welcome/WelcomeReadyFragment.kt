@@ -18,12 +18,16 @@ import com.buge.appmanager.util.ThemeManager
 
 class WelcomeReadyFragment : Fragment() {
 
+    private var confetti: ConfettiView? = null
+    private var celebrated = false
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         val view = inflater.inflate(R.layout.fragment_welcome_ready, container, false)
+        confetti = view.findViewById(R.id.confetti)
         val summaryContainer = view.findViewById<LinearLayout>(R.id.summary_container)
 
         val activity = activity as? WelcomeActivity
@@ -45,6 +49,19 @@ class WelcomeReadyFragment : Fragment() {
         }
 
         return view
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!celebrated) {
+            celebrated = true
+            confetti?.postDelayed({ confetti?.start() }, 180L)
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        confetti = null
     }
 
     private fun addRow(container: LinearLayout, label: String, value: String) {

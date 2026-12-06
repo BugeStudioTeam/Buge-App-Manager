@@ -1,0 +1,11 @@
+**14.100.170**
+
+**Added**
+- Installer display on app details
+- Navigation bar marquee to fix truncated text
+
+**Optimizations**
+- Fully updated Welcome page
+
+**Contributors of this version:**
+None

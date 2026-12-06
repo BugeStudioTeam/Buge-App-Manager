@@ -18,6 +18,7 @@ import com.buge.appmanager.adb.AdbShellScriptGenerator
 import com.buge.appmanager.databinding.FragmentWelcomeAuthBinding
 import com.buge.appmanager.dhizuku.DhizukuManager
 import com.buge.appmanager.shizuku.ShizukuManager
+import com.buge.appmanager.util.CornerPressAnimator
 import com.buge.appmanager.util.PreferencesManager
 import com.buge.appmanager.util.SnackbarHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -38,6 +39,9 @@ class WelcomeAuthFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        CornerPressAnimator.apply(binding.authStatusCard, 24f, 24f)
+        CornerPressAnimator.apply(binding.authModeItem, 24f, 24f)
 
         updateAuthModeDisplay()
         updateAuthStatus()

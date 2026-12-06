@@ -11,6 +11,7 @@ import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import com.buge.appmanager.R
 import com.buge.appmanager.WelcomeActivity
+import com.buge.appmanager.util.CornerPressAnimator
 import com.buge.appmanager.util.ThemeManager
 import com.google.android.material.materialswitch.MaterialSwitch
 
@@ -36,6 +37,7 @@ class WelcomeAppearanceFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_welcome_appearance, container, false)
 
         val dynamicColorContainer = view.findViewById<View>(R.id.dynamic_color_container)
+        val hideNavContainer = view.findViewById<View>(R.id.hide_nav_container)
         dynamicColorSwitch = view.findViewById(R.id.dynamic_color_switch)
         hideNavSwitch = view.findViewById(R.id.hide_nav_switch)
         colorThemeContainer = view.findViewById(R.id.color_theme_container)
@@ -51,9 +53,16 @@ class WelcomeAppearanceFragment : Fragment() {
             dynamicColorContainer.visibility = View.VISIBLE
             dynamicColorSwitch.isEnabled = true
             dynamicColorSwitch.alpha = 1f
+            CornerPressAnimator.apply(dynamicColorContainer, 24f, 4f)
+            CornerPressAnimator.apply(hideNavContainer, 4f, 4f)
         } else {
             dynamicColorContainer.visibility = View.GONE
+            CornerPressAnimator.apply(hideNavContainer, 24f, 4f)
         }
+        CornerPressAnimator.apply(colorThemeContainer, 4f, 24f)
+
+        dynamicColorContainer.setOnClickListener { dynamicColorSwitch.toggle() }
+        hideNavContainer.setOnClickListener { hideNavSwitch.toggle() }
 
         dynamicColor = activity?.getSelectedDynamicColor() ?: false
         hideNavLabels = activity?.getSelectedHideNavLabels() ?: false

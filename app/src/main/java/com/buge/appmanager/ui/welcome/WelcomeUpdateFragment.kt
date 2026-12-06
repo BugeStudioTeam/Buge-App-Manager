@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.buge.appmanager.R
 import com.buge.appmanager.WelcomeActivity
+import com.buge.appmanager.util.CornerPressAnimator
 import com.google.android.material.materialswitch.MaterialSwitch
 
 class WelcomeUpdateFragment : Fragment() {
@@ -33,6 +34,10 @@ class WelcomeUpdateFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_welcome_update, container, false)
         switch = view.findViewById(R.id.auto_update_switch)
         statusText = view.findViewById(R.id.auto_update_status)
+
+        val updateCard = view.findViewById<View>(R.id.update_card)
+        CornerPressAnimator.apply(updateCard, 24f, 24f)
+        updateCard.setOnClickListener { switch.toggle() }
 
         val activity = activity as? WelcomeActivity
         val enabled = activity?.getSelectedAutoUpdate() ?: true

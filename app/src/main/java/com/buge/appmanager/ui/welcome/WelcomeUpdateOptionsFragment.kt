@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.buge.appmanager.R
 import com.buge.appmanager.databinding.FragmentWelcomeUpdateOptionsBinding
+import com.buge.appmanager.util.CornerPressAnimator
 import com.buge.appmanager.util.PreferencesManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -34,6 +35,9 @@ class WelcomeUpdateOptionsFragment : Fragment() {
 
         updateMethod = PreferencesManager.getUpdateMethod(requireContext())
         updateMethodDisplay()
+
+        CornerPressAnimator.apply(binding.containerUpdateMethod, 24f, 4f)
+        CornerPressAnimator.apply(binding.installerContainer, 4f, 24f)
 
         binding.containerUpdateMethod.setOnClickListener {
             showUpdateMethodDialog()

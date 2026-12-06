@@ -36,7 +36,7 @@ class WelcomeSourceFragment : Fragment() {
         val radioFdroid = view.findViewById<RadioButton>(R.id.radio_fdroid)
         val radioOther = view.findViewById<RadioButton>(R.id.radio_other)
 
-        val accent = MaterialColors.getColor(view, com.google.android.material.R.attr.colorPrimary)
+        val accent = MaterialColors.getColor(view, androidx.appcompat.R.attr.colorPrimary)
         val selectedBackground = MaterialColors.getColor(view, com.google.android.material.R.attr.colorSecondaryContainer)
         val defaultBackground = MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerLow)
         val outline = MaterialColors.getColor(view, com.google.android.material.R.attr.colorOutlineVariant)

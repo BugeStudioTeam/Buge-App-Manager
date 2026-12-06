@@ -7,17 +7,24 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CompoundButton
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.buge.appmanager.R
 import com.buge.appmanager.WelcomeActivity
+import com.buge.appmanager.util.CornerPressAnimator
 import com.google.android.material.materialswitch.MaterialSwitch
 
 class WelcomeUpdateFragment : Fragment() {
 
     private lateinit var switch: MaterialSwitch
     private lateinit var statusText: TextView
-    private var userTouched = false
+
+    private val changeListener =
+        CompoundButton.OnCheckedChangeListener { _, isChecked ->
+            updateStatus(isChecked)
+            (activity as? WelcomeActivity)?.onAutoUpdateChanged(isChecked)
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -28,37 +35,28 @@ class WelcomeUpdateFragment : Fragment() {
         switch = view.findViewById(R.id.auto_update_switch)
         statusText = view.findViewById(R.id.auto_update_status)
 
-        applySourceDefault()
+        val updateCard = view.findViewById<View>(R.id.update_card)
+        CornerPressAnimator.apply(updateCard, 24f, 24f)
+        updateCard.setOnClickListener { switch.toggle() }
 
-        switch.setOnCheckedChangeListener { _, isChecked ->
-            userTouched = true
-            updateStatus(isChecked)
-            (activity as? WelcomeActivity)?.onAutoUpdateChanged(isChecked)
-        }
+        val activity = activity as? WelcomeActivity
+        val enabled = activity?.getSelectedAutoUpdate() ?: true
+        switch.isChecked = enabled
+        updateStatus(enabled)
+        switch.setOnCheckedChangeListener(changeListener)
 
         return view
     }
 
     override fun onResume() {
         super.onResume()
-        if (!userTouched) {
-            applySourceDefault()
-        }
-    }
-
-    private fun applySourceDefault() {
-        val source = (activity as? WelcomeActivity)?.getSelectedSource() ?: "GitHub"
-        val defaultEnabled = source != "F-Droid"
-
-        switch.setOnCheckedChangeListener(null)
-        switch.isChecked = defaultEnabled
-        updateStatus(defaultEnabled)
-        (activity as? WelcomeActivity)?.onAutoUpdateChanged(defaultEnabled)
-
-        switch.setOnCheckedChangeListener { _, isChecked ->
-            userTouched = true
-            updateStatus(isChecked)
-            (activity as? WelcomeActivity)?.onAutoUpdateChanged(isChecked)
+        val activity = activity as? WelcomeActivity ?: return
+        val expected = activity.getSelectedAutoUpdate()
+        if (switch.isChecked != expected) {
+            switch.setOnCheckedChangeListener(null)
+            switch.isChecked = expected
+            updateStatus(expected)
+            switch.setOnCheckedChangeListener(changeListener)
         }
     }
 

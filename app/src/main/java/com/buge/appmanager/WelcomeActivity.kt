@@ -46,13 +46,19 @@ class WelcomeActivity : BaseActivity() {
         setContentView(binding.root)
 
         setupPager()
-        setupButtons()
     }
 
     private fun setupPager() {
         pagerAdapter = WelcomePagerAdapter(this)
         binding.viewPager.adapter = pagerAdapter
         binding.viewPager.isUserInputEnabled = false
+        binding.pageProgress.max = pagerAdapter.itemCount
+        binding.viewPager.setPageTransformer { page, position ->
+            val distance = kotlin.math.abs(position).coerceIn(0f, 1f)
+            page.alpha = 1f - distance * 0.25f
+            page.scaleX = 1f - distance * 0.04f
+            page.scaleY = 1f - distance * 0.04f
+        }
 
         binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
@@ -83,19 +89,23 @@ class WelcomeActivity : BaseActivity() {
         updateButtons(0)
     }
 
-    private fun setupButtons() {
-    }
-
     private fun updateButtons(position: Int) {
         val lastIndex = pagerAdapter.itemCount - 1
-        binding.btnBack.visibility = if (position == 0) View.INVISIBLE else View.VISIBLE
-        binding.btnNext.text = if (position == lastIndex) {
-            getString(R.string.welcome_finish)
+        binding.btnBack.visibility = if (position == 0) View.GONE else View.VISIBLE
+        if (position == lastIndex) {
+            binding.btnNext.text = getString(R.string.welcome_finish)
+            binding.btnNext.setIconResource(R.drawable.ic_check)
+        } else if (position == 0) {
+            binding.btnNext.text = getString(R.string.welcome_get_started)
+            binding.btnNext.setIconResource(R.drawable.ic_arrow_forward)
         } else {
-            getString(R.string.welcome_next)
+            binding.btnNext.text = getString(R.string.welcome_next)
+            binding.btnNext.setIconResource(R.drawable.ic_arrow_forward)
         }
         binding.btnSkip.visibility = if (position == lastIndex) View.GONE else View.VISIBLE
         binding.pageIndicator.text = "${position + 1} / ${pagerAdapter.itemCount}"
+        binding.pageProgress.max = pagerAdapter.itemCount
+        binding.pageProgress.setProgressCompat(position + 1, true)
     }
 
     fun onSourceSelected(source: String) {

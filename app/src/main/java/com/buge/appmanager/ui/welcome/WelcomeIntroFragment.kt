@@ -15,7 +15,7 @@ class WelcomeIntroFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         return inflater.inflate(R.layout.fragment_welcome_intro, container, false)
     }
 }

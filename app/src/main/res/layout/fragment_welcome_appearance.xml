@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <!-- Copyright (C) 2026 Buge Studio -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
@@ -27,9 +28,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginBottom="16dp"
+            android:alpha="0.6"
             android:text="@string/welcome_appearance_subtitle"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:alpha="0.6" />
+            android:textAppearance="?attr/textAppearanceBodySmall" />
 
         <FrameLayout
             android:id="@+id/dynamic_color_container"
@@ -37,21 +38,24 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
             android:layout_marginBottom="2dp"
-            android:background="@drawable/bg_setting_item_top">
+            android:background="@drawable/bg_setting_item_top"
+            android:clickable="true"
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="16dp">
 
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_colorize"
-                    android:layout_marginEnd="16dp" />
+                    app:tint="?attr/colorOnSurfaceVariant" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -69,8 +73,11 @@
                         android:id="@+id/dynamic_color_status"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/dynamic_color_summary"
                         android:alpha="0.6"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/dynamic_color_summary"
                         android:textAppearance="?attr/textAppearanceBodySmall" />
 
                 </LinearLayout>
@@ -91,21 +98,24 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
             android:layout_marginBottom="2dp"
-            android:background="@drawable/bg_setting_item_middle">
+            android:background="@drawable/bg_setting_item_middle"
+            android:clickable="true"
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="16dp">
 
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_hidebar"
-                    android:layout_marginEnd="16dp" />
+                    app:tint="?attr/colorOnSurfaceVariant" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -122,8 +132,11 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/hide_nav_labels_summary"
                         android:alpha="0.6"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/hide_nav_labels_summary"
                         android:textAppearance="?attr/textAppearanceBodySmall" />
 
                 </LinearLayout>
@@ -155,16 +168,17 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
                     android:layout_marginStart="4dp"
-                    android:layout_marginBottom="12dp">
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
+                        android:layout_marginEnd="12dp"
                         android:src="@drawable/ic_color"
-                        android:layout_marginEnd="12dp" />
+                        app:tint="?attr/colorOnSurfaceVariant" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -177,18 +191,18 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <LinearLayout
                         android:id="@+id/color_default"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:gravity="center"
                         android:clickable="true"
                         android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
                         android:padding="8dp">
 
                         <FrameLayout
@@ -202,8 +216,8 @@
                                 android:layout_height="24dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_check"
-                                android:visibility="gone"
-                                android:tint="@android:color/white" />
+                                android:tint="@android:color/white"
+                                android:visibility="gone" />
 
                         </FrameLayout>
 
@@ -211,9 +225,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
+                            android:alpha="0.7"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:singleLine="true"
                             android:text="@string/color_default"
-                            android:textSize="12sp"
-                            android:alpha="0.7" />
+                            android:textSize="12sp" />
 
                     </LinearLayout>
 
@@ -222,10 +239,10 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:gravity="center"
                         android:clickable="true"
                         android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
                         android:padding="8dp">
 
                         <FrameLayout
@@ -239,8 +256,8 @@
                                 android:layout_height="24dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_check"
-                                android:visibility="gone"
-                                android:tint="@android:color/white" />
+                                android:tint="@android:color/white"
+                                android:visibility="gone" />
 
                         </FrameLayout>
 
@@ -248,9 +265,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
+                            android:alpha="0.7"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:singleLine="true"
                             android:text="@string/color_red"
-                            android:textSize="12sp"
-                            android:alpha="0.7" />
+                            android:textSize="12sp" />
 
                     </LinearLayout>
 
@@ -259,10 +279,10 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:gravity="center"
                         android:clickable="true"
                         android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
                         android:padding="8dp">
 
                         <FrameLayout
@@ -276,8 +296,8 @@
                                 android:layout_height="24dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_check"
-                                android:visibility="gone"
-                                android:tint="@android:color/white" />
+                                android:tint="@android:color/white"
+                                android:visibility="gone" />
 
                         </FrameLayout>
 
@@ -285,9 +305,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
+                            android:alpha="0.7"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:singleLine="true"
                             android:text="@string/color_green"
-                            android:textSize="12sp"
-                            android:alpha="0.7" />
+                            android:textSize="12sp" />
 
                     </LinearLayout>
 
@@ -296,10 +319,10 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:gravity="center"
                         android:clickable="true"
                         android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
                         android:padding="8dp">
 
                         <FrameLayout
@@ -313,8 +336,8 @@
                                 android:layout_height="24dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_check"
-                                android:visibility="gone"
-                                android:tint="@android:color/white" />
+                                android:tint="@android:color/white"
+                                android:visibility="gone" />
 
                         </FrameLayout>
 
@@ -322,9 +345,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
+                            android:alpha="0.7"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:singleLine="true"
                             android:text="@string/color_yellow"
-                            android:textSize="12sp"
-                            android:alpha="0.7" />
+                            android:textSize="12sp" />
 
                     </LinearLayout>
 
@@ -336,4 +362,4 @@
 
     </LinearLayout>
 
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

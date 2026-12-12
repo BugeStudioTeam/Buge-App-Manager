@@ -57,6 +57,11 @@
             android:launchMode="singleTop" />
 
         <activity
+            android:name=".ManifestViewerActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
             android:name=".SettingsActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity"

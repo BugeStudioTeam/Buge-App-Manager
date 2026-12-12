@@ -529,4 +529,7 @@
     <string name="welcome_summary_on">オン</string>
     <string name="welcome_summary_off">オフ</string>
     
+    <string name="view_manifest">マニフェストを表示</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">マニフェストを読み込めませんでした</string>
 </resources>

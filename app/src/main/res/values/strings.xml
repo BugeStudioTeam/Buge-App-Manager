@@ -530,4 +530,7 @@
     <string name="welcome_summary_on">On</string>
     <string name="welcome_summary_off">Off</string>
 
+    <string name="view_manifest">View Manifest</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">Failed to load manifest</string>
 </resources>

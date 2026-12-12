@@ -512,6 +512,19 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
                 .show()
         }
 
+        binding.btnBatchForceStop.setOnClickListener {
+            val selected = adapter.getSelectedItems()
+            if (selected.isEmpty()) return@setOnClickListener
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.force_stop)
+                .setMessage("Force stop ${selected.size} selected app(s)?")
+                .setPositiveButton(R.string.confirm) { _, _ ->
+                    batchForceStop(selected)
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+
         binding.btnBatchDisable.setOnClickListener {
             val selected = adapter.getSelectedItems().filter { it.isEnabled }
             if (selected.isEmpty()) return@setOnClickListener
@@ -912,6 +925,27 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
             adapter.setSelectionMode(false)
             hideBatchActionBar()
             viewModel.loadApps()
+        }
+    }
+
+    private fun batchForceStop(apps: List<AppInfo>) {
+        if (!checkShizuku()) return
+        lifecycleScope.launch {
+            var successCount = 0
+            var failCount = 0
+            for (app in apps) {
+                val result = ShizukuManager.forceStop(app.packageName)
+                if (result.success) successCount++ else failCount++
+            }
+            val msg = if (failCount == 0) {
+                "All ${successCount} apps force stopped"
+            } else {
+                "Force stopped: $successCount, Failed: $failCount"
+            }
+            SnackbarHelper.showSnackbar(binding.root, msg)
+            adapter.clearSelection()
+            adapter.setSelectionMode(false)
+            hideBatchActionBar()
         }
     }
 

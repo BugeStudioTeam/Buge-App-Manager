@@ -529,4 +529,7 @@
     <string name="welcome_summary_on">مفعّل</string>
     <string name="welcome_summary_off">معطّل</string>
     
+    <string name="view_manifest">عرض البيان</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">فشل تحميل البيان</string>
 </resources>

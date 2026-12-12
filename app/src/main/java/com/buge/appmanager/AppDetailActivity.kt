@@ -120,6 +120,13 @@ class AppDetailActivity : BaseActivity() {
                 exportAppInfo()
                 return true
             }
+            R.id.action_view_manifest -> {
+                startActivity(
+                    Intent(this, ManifestViewerActivity::class.java)
+                        .putExtra(ManifestViewerActivity.EXTRA_PACKAGE, packageName)
+                )
+                return true
+            }
             R.id.action_other_languages -> {
                 showOtherLanguages()
                 return true

@@ -529,4 +529,7 @@
     <string name="welcome_summary_on">开</string>
     <string name="welcome_summary_off">关</string>
     
+    <string name="view_manifest">查看 Manifest</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">无法加载 Manifest</string>
 </resources>

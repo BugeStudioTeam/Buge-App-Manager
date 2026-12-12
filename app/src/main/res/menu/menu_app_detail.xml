@@ -21,6 +21,10 @@
         android:title="@string/menu_export_info"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_view_manifest"
+        android:title="@string/view_manifest"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_other_languages"
         android:title="@string/menu_other_languages"
         app:showAsAction="never" />

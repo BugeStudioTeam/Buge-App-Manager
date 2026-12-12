@@ -263,6 +263,22 @@
                         app:backgroundTint="?attr/colorErrorContainer" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_batch_force_stop"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/force_stop"
+                        android:layout_marginEnd="8dp"
+                        android:paddingHorizontal="12dp"
+                        android:minWidth="0dp"
+                        android:singleLine="true"
+                        android:maxLines="1"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_batch_disable"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"

@@ -1,0 +1,8 @@
+**14.102.170**
+
+**Added**
+- Added batch force stop functionality
+- Added AndroidManifest preview feature and page
+
+**Contributors of this version:**
+None

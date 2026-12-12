@@ -529,4 +529,7 @@
     <string name="welcome_summary_on">켬</string>
     <string name="welcome_summary_off">끔</string>
     
+    <string name="view_manifest">매니페스트 보기</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">매니페스트를 불러오지 못했습니다</string>
 </resources>

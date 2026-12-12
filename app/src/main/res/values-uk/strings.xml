@@ -529,4 +529,7 @@
     <string name="welcome_summary_on">Увімк.</string>
     <string name="welcome_summary_off">Вимк.</string>
     
+    <string name="view_manifest">Переглянути маніфест</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">Не вдалося завантажити маніфест</string>
 </resources>

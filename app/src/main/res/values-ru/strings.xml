@@ -529,4 +529,7 @@
     <string name="welcome_summary_on">Вкл.</string>
     <string name="welcome_summary_off">Выкл.</string>
     
+    <string name="view_manifest">Просмотр манифеста</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">Не удалось загрузить манифест</string>
 </resources>

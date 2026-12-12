@@ -529,4 +529,7 @@
     <string name="welcome_summary_on">Ein</string>
     <string name="welcome_summary_off">Aus</string>
     
+    <string name="view_manifest">Manifest anzeigen</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">Manifest konnte nicht geladen werden</string>
 </resources>

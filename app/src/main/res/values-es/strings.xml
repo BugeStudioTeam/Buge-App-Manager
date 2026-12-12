@@ -529,4 +529,7 @@
     <string name="welcome_summary_on">Activado</string>
     <string name="welcome_summary_off">Desactivado</string>
     
+    <string name="view_manifest">Ver manifiesto</string>
+    <string name="manifest_title">AndroidManifest.xml</string>
+    <string name="manifest_load_failed">No se pudo cargar el manifiesto</string>
 </resources>

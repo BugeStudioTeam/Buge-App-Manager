@@ -20,6 +20,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.buge.appmanager.ManifestViewerActivity
 import com.buge.appmanager.R
 import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.adapter.PermissionDetailAdapter
@@ -138,6 +139,13 @@ class AppDetailFragment : Fragment() {
             }
             R.id.action_share_apk -> {
                 shareApk()
+                return true
+            }
+            R.id.action_view_manifest -> {
+                startActivity(
+                    Intent(requireContext(), ManifestViewerActivity::class.java)
+                        .putExtra(ManifestViewerActivity.EXTRA_PACKAGE, packageName)
+                )
                 return true
             }
             R.id.action_grant_all_permissions -> {

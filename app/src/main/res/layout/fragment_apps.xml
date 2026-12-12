@@ -276,7 +276,9 @@
                         android:ellipsize="marquee"
                         android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
-                        android:textSize="13sp" />
+                        android:textSize="13sp"
+                        android:textColor="?attr/colorOnErrorContainer"
+                        app:backgroundTint="?attr/colorErrorContainer" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_batch_disable"

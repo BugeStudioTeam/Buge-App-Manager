@@ -40,9 +40,9 @@ class AppearanceActivity : BaseActivity() {
     }
 
     private fun setupCornerPress() {
-        CornerPressAnimator.apply(binding.newIconContainer, 24f, 4f)
-        CornerPressAnimator.apply(binding.defaultPageItem, 4f, 4f)
-        CornerPressAnimator.apply(binding.languageItem, 4f, 24f)
+        CornerPressAnimator.apply(binding.defaultPageItem, 24f, 4f)
+        CornerPressAnimator.apply(binding.languageItem, 4f, 4f)
+        CornerPressAnimator.apply(binding.newIconContainer, 4f, 24f)
         CornerPressAnimator.apply(binding.themeItem, 24f, 4f)
         CornerPressAnimator.apply(binding.dynamicColorContainer, 4f, 4f)
         CornerPressAnimator.apply(binding.hideNavLabelsContainer, 4f, 4f)

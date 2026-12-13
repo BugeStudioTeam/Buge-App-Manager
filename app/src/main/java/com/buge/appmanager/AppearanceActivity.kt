@@ -55,6 +55,10 @@ class AppearanceActivity : BaseActivity() {
             PreferencesManager.setNewIcon(this, isChecked)
             IconManager.applyIcon(this, isChecked)
         }
+        binding.newIconContainer.isClickable = true
+        binding.newIconContainer.setOnClickListener {
+            binding.newIconSwitch.isChecked = !binding.newIconSwitch.isChecked
+        }
     }
 
     private fun setupToolbar() {

@@ -532,4 +532,6 @@
     <string name="view_manifest">Ver manifiesto</string>
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">No se pudo cargar el manifiesto</string>
+    <string name="new_icon">Icono de nueva versión</string>
+    <string name="new_icon_summary">Usa el nuevo icono adaptativo de Material; desactívalo para usar el icono PNG antiguo</string>
 </resources>

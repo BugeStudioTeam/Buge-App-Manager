@@ -532,4 +532,6 @@
     <string name="view_manifest">Ver manifesto</string>
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">Falha ao carregar o manifesto</string>
+    <string name="new_icon">Ícone da nova versão</string>
+    <string name="new_icon_summary">Usar o novo ícone adaptativo do Material; desative para usar o ícone PNG antigo</string>
 </resources>

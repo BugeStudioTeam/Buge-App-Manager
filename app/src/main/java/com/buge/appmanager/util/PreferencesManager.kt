@@ -20,6 +20,7 @@ object PreferencesManager {
     private const val FAVORITE_APPS_KEY = "favorite_apps"
     private const val AUTO_UPDATE_KEY = "auto_update"
     private const val HIDE_NAV_LABELS_KEY = "hide_nav_labels"
+    private const val NEW_ICON_KEY = "new_icon"
     private const val INSTALLER_NAME_KEY = "installer_name"
     private const val UPDATE_METHOD_KEY = "update_method"
     private const val UPDATE_SOURCE_KEY = "update_source"
@@ -172,6 +173,14 @@ object PreferencesManager {
 
     fun getHideNavLabels(context: Context): Boolean {
         return getPreferences(context).getBoolean(HIDE_NAV_LABELS_KEY, false)
+    }
+
+    fun setNewIcon(context: Context, enabled: Boolean) {
+        getPreferences(context).edit().putBoolean(NEW_ICON_KEY, enabled).apply()
+    }
+
+    fun getNewIcon(context: Context): Boolean {
+        return getPreferences(context).getBoolean(NEW_ICON_KEY, true)
     }
 
     fun setInstallerName(context: Context, name: String) {

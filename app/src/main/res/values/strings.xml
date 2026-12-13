@@ -533,4 +533,6 @@
     <string name="view_manifest">View Manifest</string>
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">Failed to load manifest</string>
+    <string name="new_icon">New Version Icon</string>
+    <string name="new_icon_summary">Use the new Material adaptive icon; disable to use the old PNG icon</string>
 </resources>

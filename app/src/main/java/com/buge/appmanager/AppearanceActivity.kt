@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
 import com.buge.appmanager.databinding.ActivityAppearanceBinding
 import com.buge.appmanager.util.CornerPressAnimator
+import com.buge.appmanager.util.IconManager
 import com.buge.appmanager.util.LocaleManager
 import com.buge.appmanager.util.PreferencesManager
 import com.buge.appmanager.util.ThemeManager
@@ -30,6 +31,7 @@ class AppearanceActivity : BaseActivity() {
 
         setupToolbar()
         setupAppearanceGroup()
+        setupNewIconSwitch()
         setupThemeGroup()
         setupDynamicColor()
         setupColorThemeGroup()
@@ -38,12 +40,21 @@ class AppearanceActivity : BaseActivity() {
     }
 
     private fun setupCornerPress() {
-        CornerPressAnimator.apply(binding.defaultPageItem, 24f, 4f)
+        CornerPressAnimator.apply(binding.newIconContainer, 24f, 4f)
+        CornerPressAnimator.apply(binding.defaultPageItem, 4f, 4f)
         CornerPressAnimator.apply(binding.languageItem, 4f, 24f)
         CornerPressAnimator.apply(binding.themeItem, 24f, 4f)
         CornerPressAnimator.apply(binding.dynamicColorContainer, 4f, 4f)
         CornerPressAnimator.apply(binding.hideNavLabelsContainer, 4f, 4f)
         CornerPressAnimator.apply(binding.colorThemeContainer, 4f, 24f)
+    }
+
+    private fun setupNewIconSwitch() {
+        binding.newIconSwitch.isChecked = PreferencesManager.getNewIcon(this)
+        binding.newIconSwitch.setOnCheckedChangeListener { _, isChecked ->
+            PreferencesManager.setNewIcon(this, isChecked)
+            IconManager.applyIcon(this, isChecked)
+        }
     }
 
     private fun setupToolbar() {

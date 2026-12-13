@@ -532,4 +532,6 @@
     <string name="view_manifest">عرض البيان</string>
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">فشل تحميل البيان</string>
+    <string name="new_icon">أيقونة الإصدار الجديد</string>
+    <string name="new_icon_summary">استخدم أيقونة Material التكيفية الجديدة؛ عطّلها لاستخدام أيقونة PNG القديمة</string>
 </resources>

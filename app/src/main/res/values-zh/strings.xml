@@ -533,5 +533,5 @@
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">无法加载 Manifest</string>
     <string name="new_icon">新版本图标</string>
-    <string name="new_icon_summary">使用新的 Material 自适应图标；关闭后使用旧版 PNG 图标</string>
+    <string name="new_icon_summary">控制使用新旧版图标</string>
 </resources>

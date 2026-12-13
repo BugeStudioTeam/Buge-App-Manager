@@ -532,5 +532,5 @@
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">Manifest yüklenemedi</string>
     <string name="new_icon">Yeni sürüm simgesi</string>
-    <string name="new_icon_summary">Yeni Material uyarlanabilir simgesini kullan; eski PNG simgesini kullanmak için kapat</string>
+    <string name="new_icon_summary">Yeni veya eski simgenin kullanımını kontrol et</string>
 </resources>

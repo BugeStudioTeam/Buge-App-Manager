@@ -533,5 +533,5 @@
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">Не удалось загрузить манифест</string>
     <string name="new_icon">Значок новой версии</string>
-    <string name="new_icon_summary">Использовать новый адаптивный значок Material; отключите, чтобы использовать старый значок PNG</string>
+    <string name="new_icon_summary">Управляет использованием нового или старого значка</string>
 </resources>

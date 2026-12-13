@@ -533,5 +533,5 @@
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">매니페스트를 불러오지 못했습니다</string>
     <string name="new_icon">새 버전 아이콘</string>
-    <string name="new_icon_summary">새 Material 적응형 아이콘을 사용합니다. 끄면 이전 PNG 아이콘을 사용합니다</string>
+    <string name="new_icon_summary">새 아이콘 또는 이전 아이콘 사용을 제어합니다</string>
 </resources>

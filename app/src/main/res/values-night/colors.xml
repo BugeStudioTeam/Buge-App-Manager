@@ -160,7 +160,7 @@
     <color name="color_user_app">#AAC7FF</color>
     <color name="color_system_app">#DDBCE0</color>
     <color name="ic_launcher_background">#151617</color>
-    <color name="ic_launcher_old_background">#FF000000</color>
+    <color name="ic_launcher_old_background">#FFFFFFFF</color>
     <color name="bottom_nav_background">#111318</color>
 
     <!-- Red Theme Dark Colors -->

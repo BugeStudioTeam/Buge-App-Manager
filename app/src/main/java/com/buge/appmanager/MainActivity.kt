@@ -28,6 +28,7 @@ import com.buge.appmanager.ui.PermissionsFragment
 import com.buge.appmanager.ui.SettingsFragment
 import com.buge.appmanager.ui.SignatureWarningDialog
 import com.buge.appmanager.util.FontOverrideHelper
+import com.buge.appmanager.util.IconManager
 import com.buge.appmanager.util.LocaleManager
 import com.buge.appmanager.util.LogManager
 import com.buge.appmanager.util.PreferencesManager
@@ -86,6 +87,8 @@ class MainActivity : BaseActivity() {
         }
 
         super.onCreate(savedInstanceState)
+
+        IconManager.applyIconIfNeeded(this)
 
         if (!PreferencesManager.isWelcomeCompleted(this)) {
             val welcomeIntent = Intent(this, WelcomeActivity::class.java)

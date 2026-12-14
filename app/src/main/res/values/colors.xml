@@ -4,6 +4,7 @@
 <resources>
     <color name="ic_launcher_foreground">#375586</color>
     <color name="ic_launcher_background">#FFFFFFFF</color>
+    <color name="ic_launcher_old_background">#FFFFFFFF</color>
 
     <!-- Default theme colors -->
     <color name="md_theme_primary">#415F91</color>

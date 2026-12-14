@@ -532,4 +532,6 @@
     <string name="view_manifest">Переглянути маніфест</string>
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">Не вдалося завантажити маніфест</string>
+    <string name="new_icon">Значок нової версії</string>
+    <string name="new_icon_summary">Керує використанням нового або старого значка</string>
 </resources>

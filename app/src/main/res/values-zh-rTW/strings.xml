@@ -532,4 +532,6 @@
     <string name="view_manifest">檢視 Manifest</string>
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">無法載入 Manifest</string>
+    <string name="new_icon">新版本圖示</string>
+    <string name="new_icon_summary">控制使用新舊版圖示</string>
 </resources>

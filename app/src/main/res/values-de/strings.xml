@@ -532,4 +532,6 @@
     <string name="view_manifest">Manifest anzeigen</string>
     <string name="manifest_title">AndroidManifest.xml</string>
     <string name="manifest_load_failed">Manifest konnte nicht geladen werden</string>
+    <string name="new_icon">Neues Versionssymbol</string>
+    <string name="new_icon_summary">Steuere, ob das neue oder alte Symbol verwendet wird</string>
 </resources>

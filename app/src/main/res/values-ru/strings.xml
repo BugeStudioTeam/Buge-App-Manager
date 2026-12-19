@@ -534,4 +534,6 @@
     <string name="manifest_load_failed">Не удалось загрузить манифест</string>
     <string name="new_icon">Значок новой версии</string>
     <string name="new_icon_summary">Управляет использованием нового или старого значка</string>
+    <string name="pref_show_recent_search">Показывать недавние элементы поиска</string>
+    <string name="recent_search_title">Недавние</string>
 </resources>

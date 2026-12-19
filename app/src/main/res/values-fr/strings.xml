@@ -534,4 +534,6 @@
     <string name="manifest_load_failed">Impossible de charger le manifeste</string>
     <string name="new_icon">Icône de nouvelle version</string>
     <string name="new_icon_summary">Contrôler l\'utilisation de la nouvelle ou de l\'ancienne icône</string>
+    <string name="pref_show_recent_search">Afficher les éléments de recherche récents</string>
+    <string name="recent_search_title">Récents</string>
 </resources>

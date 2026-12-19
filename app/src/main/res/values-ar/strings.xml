@@ -534,4 +534,6 @@
     <string name="manifest_load_failed">فشل تحميل البيان</string>
     <string name="new_icon">أيقونة الإصدار الجديد</string>
     <string name="new_icon_summary">تحكم في استخدام الأيقونة الجديدة أو القديمة</string>
+    <string name="pref_show_recent_search">إظهار عناصر البحث الأخيرة</string>
+    <string name="recent_search_title">الأخيرة</string>
 </resources>

@@ -51,8 +51,12 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
+import org.json.JSONArray
+import org.json.JSONObject
 import rikka.shizuku.Shizuku
 import java.util.Locale
+
+private const val MAX_RECENT = 8
 
 class SettingsFragment : Fragment() {
 
@@ -67,6 +71,15 @@ class SettingsFragment : Fragment() {
 
     private var allSettingItems: MutableList<SettingItem> = mutableListOf()
     private var currentQuery: String = ""
+    private var showingRecent = false
+
+    private data class RecentSetting(
+        val title: String,
+        val subtitle: String,
+        val iconRes: Int,
+        val isSubPage: Boolean,
+        val targetClass: String?
+    )
 
     private data class SubPageEntry(
         val title: String,
@@ -144,6 +157,9 @@ class SettingsFragment : Fragment() {
                     binding.searchEditText.setText("")
                     currentQuery = ""
                     binding.btnClearSearch.visibility = View.GONE
+                    applySearchFilter()
+                } else if (showingRecent) {
+                    binding.searchEditText.clearFocus()
                     applySearchFilter()
                 } else {
                     isEnabled = false
@@ -331,6 +347,14 @@ class SettingsFragment : Fragment() {
         val searchEditText = binding.searchEditText
         val btnClear = binding.btnClearSearch
 
+        searchEditText.setOnClickListener {
+            if (currentQuery.isEmpty() &&
+                PreferencesManager.getShowRecentSearch(requireContext())) {
+                searchEditText.requestFocus()
+                applySearchFilter()
+            }
+        }
+
         searchEditText.addTextChangedListener { text ->
             currentQuery = text?.toString()?.trim() ?: ""
             btnClear.visibility = if (currentQuery.isNotEmpty()) View.VISIBLE else View.GONE
@@ -359,8 +383,17 @@ class SettingsFragment : Fragment() {
     private fun applySearchFilter() {
         if (!::adapter.isInitialized) return
 
+        val shouldShowRecent = currentQuery.isEmpty() &&
+            PreferencesManager.getShowRecentSearch(requireContext()) &&
+            binding.searchEditText.hasFocus() &&
+            loadRecentSettings().isNotEmpty()
+
         val filtered: MutableList<SettingItem> = if (currentQuery.isEmpty()) {
-            allSettingItems.toMutableList()
+            if (shouldShowRecent) {
+                buildRecentItems()
+            } else {
+                allSettingItems.toMutableList()
+            }
         } else {
             val query = currentQuery.lowercase(Locale.getDefault())
             val result = mutableListOf<SettingItem>()
@@ -409,6 +442,7 @@ class SettingsFragment : Fragment() {
             result
         }
 
+        showingRecent = shouldShowRecent
         adapter.items.clear()
         adapter.items.addAll(filtered)
         adapter.notifyDataSetChanged()
@@ -417,6 +451,78 @@ class SettingsFragment : Fragment() {
             binding.recyclerView.scrollToPosition(0)
             updateShizukuStatus()
         }
+    }
+
+    private fun loadRecentSettings(): List<RecentSetting> {
+        val raw = PreferencesManager.getRecentSettings(requireContext())
+        if (raw.isBlank()) return emptyList()
+        return try {
+            val array = JSONArray(raw)
+            (0 until array.length()).mapNotNull { index ->
+                val obj = array.optJSONObject(index) ?: return@mapNotNull null
+                RecentSetting(
+                    title = obj.optString("title"),
+                    subtitle = obj.optString("subtitle"),
+                    iconRes = obj.optInt("iconRes"),
+                    isSubPage = obj.optBoolean("isSubPage"),
+                    targetClass = obj.optString("targetClass").takeIf { it.isNotEmpty() }
+                )
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun saveRecentSettings(items: List<RecentSetting>) {
+        val array = JSONArray()
+        items.forEach { entry ->
+            array.put(JSONObject().apply {
+                put("title", entry.title)
+                put("subtitle", entry.subtitle)
+                put("iconRes", entry.iconRes)
+                put("isSubPage", entry.isSubPage)
+                put("targetClass", entry.targetClass ?: "")
+            })
+        }
+        PreferencesManager.setRecentSettings(requireContext(), array.toString())
+    }
+
+    private fun recordRecentSetting(item: SettingItem) {
+        val normal = item as? SettingItem.Normal ?: return
+        val entry = RecentSetting(
+            title = normal.title,
+            subtitle = normal.subtitle,
+            iconRes = normal.iconRes,
+            isSubPage = normal.isSubPage,
+            targetClass = normal.targetClass?.name
+        )
+        val items = loadRecentSettings().toMutableList()
+        items.removeAll { it.title == entry.title && it.isSubPage == entry.isSubPage }
+        items.add(0, entry)
+        while (items.size > MAX_RECENT) {
+            items.removeAt(items.size - 1)
+        }
+        saveRecentSettings(items)
+    }
+
+    private fun buildRecentItems(): MutableList<SettingItem> {
+        val items = mutableListOf<SettingItem>()
+        items.add(SettingItem.Header(getString(R.string.recent_search_title)))
+        loadRecentSettings().forEach { entry ->
+            val target = entry.targetClass?.let { className ->
+                runCatching { Class.forName(className) }.getOrNull()
+            }
+            items.add(
+                SettingItem.Normal(
+                    title = entry.title,
+                    subtitle = entry.subtitle,
+                    iconRes = entry.iconRes,
+                    isSubPage = entry.isSubPage,
+                    targetClass = target
+                )
+            )
+        }
+        return items
     }
 
     private fun saveScrollPosition() {
@@ -446,6 +552,7 @@ class SettingsFragment : Fragment() {
         adapter = SettingsAdapter(
             items = items,
             onItemClick = { item ->
+                recordRecentSetting(item)
                 if (item is SettingItem.Normal && item.isSubPage && item.targetClass != null) {
                     startActivity(Intent(requireContext(), item.targetClass))
                     return@SettingsAdapter
@@ -520,6 +627,14 @@ class SettingsFragment : Fragment() {
                         PreferencesManager.setShowUndeclaredActivities(requireContext(), isChecked)
                         SnackbarHelper.showSnackbar(binding.root, getString(R.string.setting_saved))
                         LogManager.info(requireContext(), "Show undeclared activities changed to $isChecked")
+                    }
+                    switchItem.title == getString(R.string.pref_show_recent_search) -> {
+                        PreferencesManager.setShowRecentSearch(requireContext(), isChecked)
+                        SnackbarHelper.showSnackbar(binding.root, getString(R.string.setting_saved))
+                        if (binding.searchEditText.hasFocus() && currentQuery.isEmpty()) {
+                            applySearchFilter()
+                        }
+                        LogManager.info(requireContext(), "Show recent search changed to $isChecked")
                     }
                     switchItem.title == getString(R.string.pref_allow_system_ops) -> {
                         PreferencesManager.setAllowSystemOps(requireContext(), isChecked)
@@ -900,6 +1015,7 @@ class SettingsFragment : Fragment() {
         val showSystemApps = PreferencesManager.getShowSystemApps(requireContext())
         val showUndeclared = PreferencesManager.getShowUndeclaredActivities(requireContext())
         val showDisabledApps = PreferencesManager.getShowDisabledApps(requireContext())
+        val showRecentSearch = PreferencesManager.getShowRecentSearch(requireContext())
         val allowSystemOps = PreferencesManager.getAllowSystemOps(requireContext())
         val autoUpdate = PreferencesManager.getAutoUpdate(requireContext())
         val dangerousPackagesWarning = PreferencesManager.getDangerousPackagesWarning(requireContext())
@@ -1016,6 +1132,7 @@ class SettingsFragment : Fragment() {
             SettingItem.SwitchItem(getString(R.string.pref_show_disabled_apps), showDisabledApps, R.drawable.ic_disabled_apps),
             SettingItem.SwitchItem(getString(R.string.pref_show_system_apps), showSystemApps, R.drawable.ic_system_apps),
             SettingItem.SwitchItem(getString(R.string.pref_show_undeclared_activities), showUndeclared, R.drawable.ic_undeclared),
+            SettingItem.SwitchItem(getString(R.string.pref_show_recent_search), showRecentSearch, R.drawable.ic_search),
             SettingItem.Normal(getString(R.string.pref_logging), getString(R.string.pref_logging_summary), R.drawable.ic_log),
 
             SettingItem.Header(getString(R.string.settings_group_about)),

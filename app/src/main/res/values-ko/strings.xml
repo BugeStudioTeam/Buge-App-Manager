@@ -534,4 +534,6 @@
     <string name="manifest_load_failed">매니페스트를 불러오지 못했습니다</string>
     <string name="new_icon">새 버전 아이콘</string>
     <string name="new_icon_summary">새 아이콘 또는 이전 아이콘 사용을 제어합니다</string>
+    <string name="pref_show_recent_search">최근 검색 항목 표시</string>
+    <string name="recent_search_title">최근</string>
 </resources>

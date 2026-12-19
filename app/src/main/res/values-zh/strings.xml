@@ -534,4 +534,6 @@
     <string name="manifest_load_failed">无法加载 Manifest</string>
     <string name="new_icon">新版本图标</string>
     <string name="new_icon_summary">控制使用新旧版图标</string>
+    <string name="pref_show_recent_search">展示最近搜索设置项</string>
+    <string name="recent_search_title">最近</string>
 </resources>

@@ -533,4 +533,6 @@
     <string name="manifest_load_failed">Manifest yüklenemedi</string>
     <string name="new_icon">Yeni sürüm simgesi</string>
     <string name="new_icon_summary">Yeni veya eski simgenin kullanımını kontrol et</string>
+    <string name="pref_show_recent_search">Son arama öğelerini göster</string>
+    <string name="recent_search_title">Son</string>
 </resources>

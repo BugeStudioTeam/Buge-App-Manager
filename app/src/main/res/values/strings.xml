@@ -535,4 +535,6 @@
     <string name="manifest_load_failed">Failed to load manifest</string>
     <string name="new_icon">New Version Icon</string>
     <string name="new_icon_summary">Control whether to use the new or old icon</string>
+    <string name="pref_show_recent_search">Show recent search items</string>
+    <string name="recent_search_title">Recent</string>
 </resources>

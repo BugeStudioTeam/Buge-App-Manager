@@ -14,6 +14,8 @@ object PreferencesManager {
     private const val SHOW_SYSTEM_APPS_KEY = "show_system_apps"
     private const val SHOW_UNDECLARED_ACTIVITIES_KEY = "show_undeclared_activities"
     private const val SHOW_DISABLED_APPS_KEY = "show_disabled_apps"
+    private const val SHOW_RECENT_SEARCH_KEY = "show_recent_search"
+    private const val RECENT_SETTINGS_KEY = "recent_settings"
     private const val DEFAULT_PAGE_KEY = "default_page"
     private const val ALLOW_SYSTEM_OPS_KEY = "allow_system_ops"
     private const val LOGGING_ENABLED_KEY = "logging_enabled"
@@ -96,6 +98,22 @@ object PreferencesManager {
 
     fun getShowDisabledApps(context: Context): Boolean {
         return getPreferences(context).getBoolean(SHOW_DISABLED_APPS_KEY, true)
+    }
+
+    fun setShowRecentSearch(context: Context, show: Boolean) {
+        getPreferences(context).edit().putBoolean(SHOW_RECENT_SEARCH_KEY, show).apply()
+    }
+
+    fun getShowRecentSearch(context: Context): Boolean {
+        return getPreferences(context).getBoolean(SHOW_RECENT_SEARCH_KEY, false)
+    }
+
+    fun setRecentSettings(context: Context, value: String) {
+        getPreferences(context).edit().putString(RECENT_SETTINGS_KEY, value).apply()
+    }
+
+    fun getRecentSettings(context: Context): String {
+        return getPreferences(context).getString(RECENT_SETTINGS_KEY, "") ?: ""
     }
 
     fun setDefaultPage(context: Context, page: String) {

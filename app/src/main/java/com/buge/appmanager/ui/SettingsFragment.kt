@@ -349,6 +349,18 @@ class SettingsFragment : Fragment() {
         val searchEditText = binding.searchEditText
         val btnClear = binding.btnClearSearch
 
+        searchEditText.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                if (currentQuery.isEmpty() &&
+                    PreferencesManager.getShowRecentSearch(requireContext())) {
+                    searchBoxActive = true
+                    applySearchFilter()
+                }
+            } else {
+                searchBoxActive = false
+            }
+        }
+
         searchEditText.setOnClickListener {
             if (currentQuery.isEmpty() &&
                 PreferencesManager.getShowRecentSearch(requireContext())) {

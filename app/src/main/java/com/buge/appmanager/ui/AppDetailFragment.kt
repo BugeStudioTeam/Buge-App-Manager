@@ -70,6 +70,7 @@ class AppDetailFragment : Fragment() {
     private lateinit var permAdapter: PermissionDetailAdapter
     private var packageName: String = ""
     private var favoriteMenuItem: MenuItem? = null
+    private var installerValueView: TextView? = null
     private var closeListener: OnDetailCloseListener? = null
 
     override fun onAttach(context: Context) {
@@ -105,7 +106,6 @@ class AppDetailFragment : Fragment() {
         setupActions()
         observeViewModel()
 
-        viewModel.loadApp(packageName)
         LogManager.info(requireContext(), "AppDetailFragment opened", "Package: $packageName")
     }
 
@@ -736,8 +736,14 @@ class AppDetailFragment : Fragment() {
             renderInfoRows()
         }
 
-        viewModel.installerAppName.observe(viewLifecycleOwner) {
-            renderInfoRows()
+        viewModel.installerAppName.observe(viewLifecycleOwner) { installerName ->
+            val value = installerName?.takeIf { it.isNotBlank() } ?: getString(R.string.none)
+            val view = installerValueView
+            if (view != null) {
+                view.text = value
+            } else {
+                renderInfoRows()
+            }
         }
 
         viewModel.permissions.observe(viewLifecycleOwner) { perms ->
@@ -790,6 +796,7 @@ class AppDetailFragment : Fragment() {
 
     private fun renderInfoRows() {
         val app = viewModel.appInfo.value ?: return
+        installerValueView = null
         binding.infoContainer.removeAllViews()
         val currentLocale = getCurrentLocale()
         val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", currentLocale)
@@ -800,15 +807,17 @@ class AppDetailFragment : Fragment() {
         addInfoRow(getString(R.string.package_name), app.packageName)
         val installer = viewModel.installerAppName.value?.takeIf { it.isNotBlank() }
             ?: getString(R.string.none)
-        addInfoRow(getString(R.string.installer_app), installer)
+        installerValueView = addInfoRow(getString(R.string.installer_app), installer)
     }
 
-    private fun addInfoRow(label: String, value: String) {
+    private fun addInfoRow(label: String, value: String): TextView {
         val row = LayoutInflater.from(requireContext()).inflate(R.layout.item_info_row, binding.infoContainer, false)
         FontOverrideHelper.applyGoogleSansToView(row)
         MarqueeHelper.apply(row)
         row.findViewById<TextView>(R.id.label).text = label
-        row.findViewById<TextView>(R.id.value).text = value
+        val valueView = row.findViewById<TextView>(R.id.value)
+        valueView.text = value
         binding.infoContainer.addView(row)
+        return valueView
     }
 }

@@ -1,0 +1,14 @@
+**14.104.172**
+
+**Added**
+- Added recent search settings option demo (issue #208 by @gay71)
+- Added legacy icon toggle (issue #207 by @YourLocalAndroidNerd)
+
+**Fixes**
+- Fixed visual flicker on details page caused by reloading (issue #209 by @TobiasBBesemer)
+- Fixed font and weight preloading
+
+**Contributors of this version:**
+- @gay71
+- @YourLocalAndroidNerd
+- @TobiasBBesemer

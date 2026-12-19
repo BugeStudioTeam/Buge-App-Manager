@@ -25,6 +25,7 @@ import com.buge.appmanager.adapter.PermissionDetailAdapter
 import com.buge.appmanager.databinding.ActivityAppDetailBinding
 import com.buge.appmanager.model.PermissionInfo
 import com.buge.appmanager.shizuku.ShizukuManager
+import com.buge.appmanager.util.FontOverrideHelper
 import com.buge.appmanager.util.LocaleManager
 import com.buge.appmanager.util.LogManager
 import com.buge.appmanager.util.MarqueeHelper
@@ -1131,12 +1132,8 @@ class AppDetailActivity : BaseActivity() {
         }
 
         viewModel.permissions.observe(this) { perms ->
-            if (perms.isNotEmpty()) {
-                permAdapter.submitList(perms)
-                binding.permCount.text = "${perms.count { it.isGranted }}/${perms.size}"
-            } else {
-                viewModel.loadApp(packageName)
-            }
+            permAdapter.submitList(perms)
+            binding.permCount.text = "${perms.count { it.isGranted }}/${perms.size}"
         }
 
         viewModel.isLoading.observe(this) { isLoading ->
@@ -1194,6 +1191,7 @@ class AppDetailActivity : BaseActivity() {
 
     private fun addInfoRow(label: String, value: String) {
         val row = LayoutInflater.from(this).inflate(R.layout.item_info_row, binding.infoContainer, false)
+        FontOverrideHelper.applyGoogleSansToView(row)
         MarqueeHelper.apply(row)
         row.findViewById<TextView>(R.id.label).text = label
         row.findViewById<TextView>(R.id.value).text = value

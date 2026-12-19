@@ -1131,12 +1131,8 @@ class AppDetailActivity : BaseActivity() {
         }
 
         viewModel.permissions.observe(this) { perms ->
-            if (perms.isNotEmpty()) {
-                permAdapter.submitList(perms)
-                binding.permCount.text = "${perms.count { it.isGranted }}/${perms.size}"
-            } else {
-                viewModel.loadApp(packageName)
-            }
+            permAdapter.submitList(perms)
+            binding.permCount.text = "${perms.count { it.isGranted }}/${perms.size}"
         }
 
         viewModel.isLoading.observe(this) { isLoading ->

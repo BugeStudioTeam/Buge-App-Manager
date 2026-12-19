@@ -6,6 +6,8 @@ package com.buge.appmanager
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import com.buge.appmanager.util.FontOverrideHelper
 import com.buge.appmanager.util.LocaleManager
@@ -28,21 +30,38 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        
-        ThemeManager.applyColorTheme(this)               
+        ThemeManager.applyColorTheme(this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             PreferencesManager.getDynamicColor(this)) {
             DynamicColors.applyToActivityIfAvailable(this)
         }
-        
         super.onCreate(savedInstanceState)
+    }
+
+    override fun setContentView(layoutResID: Int) {
+        super.setContentView(layoutResID)
+        applyFontNow()
+    }
+
+    override fun setContentView(view: View) {
+        super.setContentView(view)
+        applyFontNow()
+    }
+
+    override fun setContentView(view: View, params: ViewGroup.LayoutParams) {
+        super.setContentView(view, params)
+        applyFontNow()
+    }
+
+    private fun applyFontNow() {
+        FontOverrideHelper.applyToActivity(this)
+        fontApplied = true
     }
 
     override fun onResume() {
         super.onResume()
         if (!fontApplied) {
-            FontOverrideHelper.applyToActivity(this)
-            fontApplied = true
+            applyFontNow()
         }
     }
 }

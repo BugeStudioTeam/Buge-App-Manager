@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
+import com.buge.appmanager.util.FontOverrideHelper
 import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.PermissionInfo
 import com.google.android.material.button.MaterialButton
@@ -23,6 +24,7 @@ class PermissionDetailAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_permission, parent, false)
+        FontOverrideHelper.applyGoogleSansToView(view)
         return ViewHolder(view)
     }
 

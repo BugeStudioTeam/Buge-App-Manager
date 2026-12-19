@@ -72,6 +72,7 @@ class SettingsFragment : Fragment() {
     private var allSettingItems: MutableList<SettingItem> = mutableListOf()
     private var currentQuery: String = ""
     private var showingRecent = false
+    private var searchBoxActive = false
 
     private data class RecentSetting(
         val title: String,
@@ -159,6 +160,7 @@ class SettingsFragment : Fragment() {
                     binding.btnClearSearch.visibility = View.GONE
                     applySearchFilter()
                 } else if (showingRecent) {
+                    searchBoxActive = false
                     binding.searchEditText.clearFocus()
                     applySearchFilter()
                 } else {
@@ -350,6 +352,7 @@ class SettingsFragment : Fragment() {
         searchEditText.setOnClickListener {
             if (currentQuery.isEmpty() &&
                 PreferencesManager.getShowRecentSearch(requireContext())) {
+                searchBoxActive = true
                 searchEditText.requestFocus()
                 applySearchFilter()
             }
@@ -385,7 +388,7 @@ class SettingsFragment : Fragment() {
 
         val shouldShowRecent = currentQuery.isEmpty() &&
             PreferencesManager.getShowRecentSearch(requireContext()) &&
-            binding.searchEditText.hasFocus() &&
+            searchBoxActive &&
             loadRecentSettings().isNotEmpty()
 
         val filtered: MutableList<SettingItem> = if (currentQuery.isEmpty()) {
@@ -631,7 +634,7 @@ class SettingsFragment : Fragment() {
                     switchItem.title == getString(R.string.pref_show_recent_search) -> {
                         PreferencesManager.setShowRecentSearch(requireContext(), isChecked)
                         SnackbarHelper.showSnackbar(binding.root, getString(R.string.setting_saved))
-                        if (binding.searchEditText.hasFocus() && currentQuery.isEmpty()) {
+                        if (showingRecent || (isChecked && searchBoxActive && currentQuery.isEmpty())) {
                             applySearchFilter()
                         }
                         LogManager.info(requireContext(), "Show recent search changed to $isChecked")

@@ -14,6 +14,7 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.buge.appmanager.databinding.ActivityWelcomeBinding
 import com.buge.appmanager.ui.welcome.WelcomeAppearanceFragment
+import com.buge.appmanager.util.CornerPressAnimator
 import com.buge.appmanager.ui.welcome.WelcomeAuthFragment
 import com.buge.appmanager.ui.welcome.WelcomeIntroFragment
 import com.buge.appmanager.ui.welcome.WelcomeReadyFragment
@@ -49,6 +50,8 @@ class WelcomeActivity : BaseActivity() {
     }
 
     private fun setupPager() {
+        CornerPressAnimator.applyButtonPress(binding.btnBack, 4f)
+        CornerPressAnimator.applyButtonPress(binding.btnNext, 4f)
         pagerAdapter = WelcomePagerAdapter(this)
         binding.viewPager.adapter = pagerAdapter
         binding.viewPager.isUserInputEnabled = false

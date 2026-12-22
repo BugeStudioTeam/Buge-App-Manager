@@ -5,17 +5,22 @@ package com.buge.appmanager.util
 
 import android.animation.ValueAnimator
 import android.content.res.ColorStateList
+import android.graphics.RectF
 import android.view.MotionEvent
 import android.view.View
 import android.view.animation.PathInterpolator
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.shape.ShapeAppearanceModel
+import java.util.WeakHashMap
 
 object CornerPressAnimator {
 
     private const val PRESSED_RADIUS_DP = 24f
+
+    private val buttonStates = WeakHashMap<View, ButtonState>()
 
     fun apply(view: View, topRadiusDp: Float, bottomRadiusDp: Float) {
         (view.tag as? State)?.animator?.cancel()
@@ -50,6 +55,69 @@ object CornerPressAnimator {
         }
     }
 
+    fun applyButtonPress(button: MaterialButton, pressedRadiusDp: Float = 4f) {
+        val pressedRadius = pressedRadiusDp * button.resources.displayMetrics.density
+        val state = ButtonState(button.shapeAppearanceModel, pressedRadius)
+        buttonStates[button] = state
+        button.setOnTouchListener { view, event ->
+            val materialButton = view as? MaterialButton ?: return@setOnTouchListener false
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    val bounds = RectF(
+                        0f,
+                        0f,
+                        materialButton.width.toFloat(),
+                        materialButton.height.toFloat()
+                    )
+                    val originalRadii = floatArrayOf(
+                        state.originalModel.topLeftCornerSize.getCornerSize(bounds),
+                        state.originalModel.topRightCornerSize.getCornerSize(bounds),
+                        state.originalModel.bottomRightCornerSize.getCornerSize(bounds),
+                        state.originalModel.bottomLeftCornerSize.getCornerSize(bounds)
+                    )
+                    state.originalRadii = originalRadii
+                    if (state.currentRadii == null) {
+                        state.currentRadii = originalRadii.copyOf()
+                    }
+                    animateButton(
+                        materialButton,
+                        state,
+                        floatArrayOf(
+                            state.pressedRadius,
+                            state.pressedRadius,
+                            state.pressedRadius,
+                            state.pressedRadius
+                        )
+                    )
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    state.originalRadii?.let { original ->
+                        animateButton(materialButton, state, original)
+                    }
+                }
+            }
+            false
+        }
+    }
+
+    private fun animateButton(button: MaterialButton, state: ButtonState, target: FloatArray) {
+        val start = state.currentRadii?.copyOf() ?: target.copyOf()
+        state.animator?.cancel()
+        state.animator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 120
+            interpolator = PathInterpolator(0.2f, 0f, 0f, 1f)
+            addUpdateListener { animator ->
+                val fraction = animator.animatedValue as Float
+                val radii = FloatArray(4) { index ->
+                    start[index] + (target[index] - start[index]) * fraction
+                }
+                button.shapeAppearanceModel = model(radii)
+                state.currentRadii = radii
+            }
+            start()
+        }
+    }
+
     private fun animate(view: View, state: State, target: FloatArray) {
         val drawable = view.background as? MaterialShapeDrawable ?: return
         state.animator?.cancel()
@@ -78,6 +146,15 @@ object CornerPressAnimator {
 
     private class State(val original: FloatArray) {
         var current: FloatArray = original.copyOf()
+        var animator: ValueAnimator? = null
+    }
+
+    private class ButtonState(
+        val originalModel: ShapeAppearanceModel,
+        val pressedRadius: Float
+    ) {
+        var originalRadii: FloatArray? = null
+        var currentRadii: FloatArray? = null
         var animator: ValueAnimator? = null
     }
 }

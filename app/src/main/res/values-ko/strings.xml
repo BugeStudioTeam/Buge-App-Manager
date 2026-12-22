@@ -536,4 +536,6 @@
     <string name="new_icon_summary">새 아이콘 또는 이전 아이콘 사용을 제어합니다</string>
     <string name="pref_show_recent_search">최근 검색 항목 표시</string>
     <string name="recent_search_title">최근</string>
+    <string name="clear_search_history">검색 기록 지우기</string>
+    <string name="clear_search_history_summary">최근 설정 모두 삭제</string>
 </resources>

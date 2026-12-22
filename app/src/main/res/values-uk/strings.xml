@@ -536,4 +536,6 @@
     <string name="new_icon_summary">Керує використанням нового або старого значка</string>
     <string name="pref_show_recent_search">Показувати нещодавні елементи пошуку</string>
     <string name="recent_search_title">Нещодавні</string>
+    <string name="clear_search_history">Очистити історію пошуку</string>
+    <string name="clear_search_history_summary">Видалити всі нещодавні налаштування</string>
 </resources>

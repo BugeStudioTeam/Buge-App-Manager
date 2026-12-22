@@ -537,4 +537,6 @@
     <string name="new_icon_summary">Control whether to use the new or old icon</string>
     <string name="pref_show_recent_search">Show recent search items</string>
     <string name="recent_search_title">Recent</string>
+    <string name="clear_search_history">Clear search history</string>
+    <string name="clear_search_history_summary">Remove all recent settings</string>
 </resources>

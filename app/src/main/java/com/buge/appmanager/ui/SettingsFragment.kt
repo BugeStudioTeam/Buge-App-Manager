@@ -520,6 +520,11 @@ class SettingsFragment : Fragment() {
         saveRecentSettings(items)
     }
 
+    private fun clearRecentSettings() {
+        PreferencesManager.setRecentSettings(requireContext(), "[]")
+        applySearchFilter()
+    }
+
     private fun buildRecentItems(): MutableList<SettingItem> {
         val items = mutableListOf<SettingItem>()
         items.add(SettingItem.Header(getString(R.string.recent_search_title)))
@@ -537,6 +542,13 @@ class SettingsFragment : Fragment() {
                 )
             )
         }
+        items.add(
+            SettingItem.Normal(
+                title = getString(R.string.clear_search_history),
+                subtitle = getString(R.string.clear_search_history_summary),
+                iconRes = R.drawable.ic_delete
+            )
+        )
         return items
     }
 
@@ -567,6 +579,10 @@ class SettingsFragment : Fragment() {
         adapter = SettingsAdapter(
             items = items,
             onItemClick = { item ->
+                if (item is SettingItem.Normal && item.title == getString(R.string.clear_search_history)) {
+                    clearRecentSettings()
+                    return@SettingsAdapter
+                }
                 recordRecentSetting(item)
                 if (item is SettingItem.Normal && item.isSubPage && item.targetClass != null) {
                     startActivity(Intent(requireContext(), item.targetClass))

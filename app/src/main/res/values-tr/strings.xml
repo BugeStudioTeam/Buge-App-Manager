@@ -535,4 +535,6 @@
     <string name="new_icon_summary">Yeni veya eski simgenin kullanımını kontrol et</string>
     <string name="pref_show_recent_search">Son arama öğelerini göster</string>
     <string name="recent_search_title">Son</string>
+    <string name="clear_search_history">Arama geçmişini temizle</string>
+    <string name="clear_search_history_summary">Son ayarların tümünü kaldır</string>
 </resources>

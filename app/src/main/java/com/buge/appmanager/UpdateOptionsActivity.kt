@@ -83,8 +83,8 @@ class UpdateOptionsActivity : BaseActivity() {
     private fun setupCornerPress() {
         CornerPressAnimator.apply(binding.containerUpdateMethod, 24f, 4f)
         CornerPressAnimator.apply(binding.containerUpdateSource, 4f, 24f)
-        CornerPressAnimator.applyButtonPress(binding.btnCheckUpdate, 4f)
-        CornerPressAnimator.applyButtonPress(binding.btnSave, 4f)
+        CornerPressAnimator.applyButtonPress(binding.btnCheckUpdate, 8f)
+        CornerPressAnimator.applyButtonPress(binding.btnSave, 8f)
     }
 
     override fun onDestroy() {

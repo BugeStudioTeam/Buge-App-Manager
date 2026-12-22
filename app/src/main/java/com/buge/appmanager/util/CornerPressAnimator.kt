@@ -55,7 +55,7 @@ object CornerPressAnimator {
         }
     }
 
-    fun applyButtonPress(button: MaterialButton, pressedRadiusDp: Float = 4f) {
+    fun applyButtonPress(button: MaterialButton, pressedRadiusDp: Float = 8f) {
         val pressedRadius = pressedRadiusDp * button.resources.displayMetrics.density
         val state = ButtonState(button.shapeAppearanceModel, pressedRadius)
         buttonStates[button] = state

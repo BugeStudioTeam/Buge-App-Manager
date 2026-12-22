@@ -50,8 +50,8 @@ class WelcomeActivity : BaseActivity() {
     }
 
     private fun setupPager() {
-        CornerPressAnimator.applyButtonPress(binding.btnBack, 4f)
-        CornerPressAnimator.applyButtonPress(binding.btnNext, 4f)
+        CornerPressAnimator.applyButtonPress(binding.btnBack, 8f)
+        CornerPressAnimator.applyButtonPress(binding.btnNext, 8f)
         pagerAdapter = WelcomePagerAdapter(this)
         binding.viewPager.adapter = pagerAdapter
         binding.viewPager.isUserInputEnabled = false

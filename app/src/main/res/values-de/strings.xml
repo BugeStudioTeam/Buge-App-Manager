@@ -536,4 +536,6 @@
     <string name="new_icon_summary">Steuere, ob das neue oder alte Symbol verwendet wird</string>
     <string name="pref_show_recent_search">Letzte Suchelemente anzeigen</string>
     <string name="recent_search_title">Zuletzt</string>
+    <string name="clear_search_history">Suchverlauf löschen</string>
+    <string name="clear_search_history_summary">Alle zuletzt verwendeten Einstellungen entfernen</string>
 </resources>

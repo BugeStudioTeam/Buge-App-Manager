@@ -26,7 +26,7 @@ sealed class SettingItem {
         val isSubPage: Boolean = false,
         val targetClass: Class<*>? = null
     ) : SettingItem()
-    data class SwitchItem(val title: String, val isChecked: Boolean, val iconRes: Int, val isEnabled: Boolean = true) : SettingItem()
+    data class SwitchItem(val title: String, var isChecked: Boolean, val iconRes: Int, val isEnabled: Boolean = true) : SettingItem()
     data class About(val version: String) : SettingItem()
     data class AboutMore(val title: String, val subtitle: String) : SettingItem()
     object Shizuku : SettingItem()
@@ -196,6 +196,7 @@ class SettingsAdapter(
             itemView.isClickable = item.isEnabled
             switchControl.setOnCheckedChangeListener { _, isChecked ->
                 if (item.isEnabled) {
+                    item.isChecked = isChecked
                     (itemView.parent as? RecyclerView)?.let { rv ->
                         val position = rv.getChildAdapterPosition(itemView)
                         (rv.adapter as? SettingsAdapter)?.let { adapter ->

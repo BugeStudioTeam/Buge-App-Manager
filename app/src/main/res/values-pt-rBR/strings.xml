@@ -536,4 +536,6 @@
     <string name="new_icon_summary">Controla se usa o ícone novo ou o antigo</string>
     <string name="pref_show_recent_search">Mostrar itens de pesquisa recentes</string>
     <string name="recent_search_title">Recentes</string>
+    <string name="clear_search_history">Limpar histórico de pesquisa</string>
+    <string name="clear_search_history_summary">Remover todas as configurações recentes</string>
 </resources>

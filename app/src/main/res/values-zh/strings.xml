@@ -536,4 +536,6 @@
     <string name="new_icon_summary">控制使用新旧版图标</string>
     <string name="pref_show_recent_search">展示最近搜索设置项</string>
     <string name="recent_search_title">最近</string>
+    <string name="clear_search_history">清除搜索历史</string>
+    <string name="clear_search_history_summary">移除所有最近设置</string>
 </resources>

@@ -155,6 +155,9 @@ class SettingsFragment : Fragment() {
             override fun handleOnBackPressed() {
                 val searchText = binding.searchEditText.text.toString()
                 if (searchText.isNotEmpty()) {
+                    if (PreferencesManager.getShowRecentSearch(requireContext())) {
+                        searchBoxActive = true
+                    }
                     binding.searchEditText.setText("")
                     currentQuery = ""
                     binding.btnClearSearch.visibility = View.GONE
@@ -351,10 +354,11 @@ class SettingsFragment : Fragment() {
 
         searchEditText.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus) {
-                if (currentQuery.isEmpty() &&
-                    PreferencesManager.getShowRecentSearch(requireContext())) {
+                if (PreferencesManager.getShowRecentSearch(requireContext())) {
                     searchBoxActive = true
-                    applySearchFilter()
+                    if (currentQuery.isEmpty()) {
+                        applySearchFilter()
+                    }
                 }
             } else {
                 searchBoxActive = false
@@ -377,6 +381,9 @@ class SettingsFragment : Fragment() {
         }
 
         btnClear.setOnClickListener {
+            if (PreferencesManager.getShowRecentSearch(requireContext())) {
+                searchBoxActive = true
+            }
             searchEditText.setText("")
             currentQuery = ""
             searchEditText.requestFocus()

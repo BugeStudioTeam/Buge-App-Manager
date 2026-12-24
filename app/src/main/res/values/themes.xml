@@ -215,4 +215,8 @@
         <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+
+    <style name="ThemeOverlay.Buge.NoWindowAnimation" parent="">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

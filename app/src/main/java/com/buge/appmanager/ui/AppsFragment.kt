@@ -1156,6 +1156,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
             saveScrollPosition()
             val intent = Intent(requireContext(), AppDetailActivity::class.java).apply {
                 putExtra(AppDetailActivity.EXTRA_PACKAGE_NAME, app.packageName)
+                addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             }
             startActivity(intent)
         }

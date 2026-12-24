@@ -19,6 +19,8 @@ abstract class BaseActivity : AppCompatActivity() {
 
     private var fontApplied = false
 
+    protected open val disableWindowAnimation: Boolean = false
+
     override fun attachBaseContext(newBase: Context?) {
         if (newBase != null) {
             val savedLanguage = LocaleManager.getLanguage(newBase)
@@ -31,6 +33,9 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeManager.applyColorTheme(this)
+        if (disableWindowAnimation) {
+            theme.applyStyle(R.style.ThemeOverlay_Buge_NoWindowAnimation, true)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             PreferencesManager.getDynamicColor(this)) {
             DynamicColors.applyToActivityIfAvailable(this)

@@ -61,6 +61,8 @@ class AppDetailActivity : BaseActivity() {
     private var favoriteMenuItem: MenuItem? = null
     private var installerValueView: TextView? = null
 
+    override val disableWindowAnimation: Boolean = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAppDetailBinding.inflate(layoutInflater)

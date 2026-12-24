@@ -1,0 +1,11 @@
+**14.106.173**
+
+**Added**
+- Added button click animations
+- Added clear history functionality
+
+**Fixes**
+- Fixed LaunchPopView animation window from SystemUI appearing when opening any app for the first time (issue #127 by @TobiasBBesemer)
+
+**Contributors of this version:**
+- @TobiasBBesemer

@@ -119,34 +119,34 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
+                            app:checkedButton="@id/chip_all"
                             app:selectionRequired="true"
                             app:singleSelection="true">
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_all"
-                                style="?attr/materialButtonOutlinedStyle"
+                                style="@style/Widget.Buge.FilterSegmentedButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:checked="true"
                                 android:text="@string/filter_all" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_user"
-                                style="?attr/materialButtonOutlinedStyle"
+                                style="@style/Widget.Buge.FilterSegmentedButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/filter_user" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_system"
-                                style="?attr/materialButtonOutlinedStyle"
+                                style="@style/Widget.Buge.FilterSegmentedButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/filter_system" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_disabled"
-                                style="?attr/materialButtonOutlinedStyle"
+                                style="@style/Widget.Buge.FilterSegmentedButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/filter_disabled"
@@ -154,7 +154,7 @@
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_favorite"
-                                style="?attr/materialButtonOutlinedStyle"
+                                style="@style/Widget.Buge.FilterSegmentedButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/filter_favorite" />

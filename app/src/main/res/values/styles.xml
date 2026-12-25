@@ -13,4 +13,14 @@
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:textStyle">normal</item>
     </style>
+
+    <style name="Widget.Buge.FilterSegmentedButton" parent="Widget.Material3Expressive.Button.OutlinedButton">
+        <item name="backgroundTint">@color/buge_filter_segmented_background</item>
+        <item name="android:textColor">@color/buge_filter_segmented_foreground</item>
+        <item name="iconTint">@color/buge_filter_segmented_foreground</item>
+        <item name="secondaryIconTint">@color/buge_filter_segmented_foreground</item>
+        <item name="rippleColor">@color/buge_filter_segmented_foreground</item>
+        <item name="strokeColor">@color/buge_filter_segmented_stroke</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
 </resources>

@@ -26,7 +26,8 @@ import com.buge.appmanager.util.PreferencesManager
 import com.buge.appmanager.util.SnackbarHelper
 import com.buge.appmanager.viewmodel.PermissionsViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.chip.Chip
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.button.MaterialButtonToggleGroup
 
 class PermissionsFragment : Fragment() {
     private var _binding: FragmentPermissionsBinding? = null
@@ -87,15 +88,14 @@ class PermissionsFragment : Fragment() {
         val isDhizuku = ShizukuManager.isDhizukuMode()
 
         for (chipId in dhizukuHiddenPermissionIds) {
-            val chip = binding.permissionChipGroup.findViewById<Chip>(chipId)
+            val chip = binding.permissionChipGroup.findViewById<MaterialButton>(chipId)
             chip?.visibility = if (isDhizuku) View.GONE else View.VISIBLE
         }
 
         if (isDhizuku) {
-            val checkedId = binding.permissionChipGroup.checkedChipId
+            val checkedId = binding.permissionChipGroup.checkedButtonId
             if (checkedId in dhizukuHiddenPermissionIds) {
-                val defaultChip = binding.permissionChipGroup.findViewById<Chip>(R.id.chip_mic)
-                defaultChip?.isChecked = true
+                binding.permissionChipGroup.check(R.id.chip_mic)
                 currentPermissions = AppRepository.PERMISSION_MICROPHONE
                 currentPermissionLabel = getString(R.string.perm_microphone)
             }
@@ -134,50 +134,52 @@ class PermissionsFragment : Fragment() {
 
     private fun setupPermissionChips() {
         if (!isAdded || view == null) return
-        binding.permissionChipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+        binding.permissionChipGroup.addOnButtonCheckedListener(
+            MaterialButtonToggleGroup.OnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@OnButtonCheckedListener
             val (permissions, label) = when {
-                checkedIds.contains(R.id.chip_mic) -> Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
-                checkedIds.contains(R.id.chip_camera) -> Pair(AppRepository.PERMISSION_CAMERA, getString(R.string.perm_camera))
-                checkedIds.contains(R.id.chip_location) -> Pair(AppRepository.PERMISSION_LOCATION, getString(R.string.perm_location))
-                checkedIds.contains(R.id.chip_contacts) -> Pair(AppRepository.PERMISSION_CONTACTS, getString(R.string.perm_contacts))
-                checkedIds.contains(R.id.chip_storage) -> Pair(AppRepository.PERMISSION_STORAGE, getString(R.string.perm_storage))
-                checkedIds.contains(R.id.chip_manage_storage) -> {
+                checkedId == R.id.chip_mic -> Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
+                checkedId == R.id.chip_camera -> Pair(AppRepository.PERMISSION_CAMERA, getString(R.string.perm_camera))
+                checkedId == R.id.chip_location -> Pair(AppRepository.PERMISSION_LOCATION, getString(R.string.perm_location))
+                checkedId == R.id.chip_contacts -> Pair(AppRepository.PERMISSION_CONTACTS, getString(R.string.perm_contacts))
+                checkedId == R.id.chip_storage -> Pair(AppRepository.PERMISSION_STORAGE, getString(R.string.perm_storage))
+                checkedId == R.id.chip_manage_storage -> {
                     if (ShizukuManager.isDhizukuMode()) {
                         Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
                     } else {
                         Pair(AppRepository.PERMISSION_MANAGE_STORAGE, getString(R.string.perm_manage_storage))
                     }
                 }
-                checkedIds.contains(R.id.chip_phone) -> Pair(AppRepository.PERMISSION_PHONE, getString(R.string.perm_phone))
-                checkedIds.contains(R.id.chip_sms) -> Pair(AppRepository.PERMISSION_SMS, getString(R.string.perm_sms))
-                checkedIds.contains(R.id.chip_calendar) -> Pair(AppRepository.PERMISSION_CALENDAR, getString(R.string.perm_calendar))
-                checkedIds.contains(R.id.chip_sensors) -> Pair(AppRepository.PERMISSION_SENSORS, getString(R.string.perm_body_sensors))
-                checkedIds.contains(R.id.chip_notifications) -> Pair(AppRepository.PERMISSION_NOTIFICATIONS, getString(R.string.perm_notifications))
-                checkedIds.contains(R.id.chip_overlay) -> {
+                checkedId == R.id.chip_phone -> Pair(AppRepository.PERMISSION_PHONE, getString(R.string.perm_phone))
+                checkedId == R.id.chip_sms -> Pair(AppRepository.PERMISSION_SMS, getString(R.string.perm_sms))
+                checkedId == R.id.chip_calendar -> Pair(AppRepository.PERMISSION_CALENDAR, getString(R.string.perm_calendar))
+                checkedId == R.id.chip_sensors -> Pair(AppRepository.PERMISSION_SENSORS, getString(R.string.perm_body_sensors))
+                checkedId == R.id.chip_notifications -> Pair(AppRepository.PERMISSION_NOTIFICATIONS, getString(R.string.perm_notifications))
+                checkedId == R.id.chip_overlay -> {
                     if (ShizukuManager.isDhizukuMode()) {
                         Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
                     } else {
                         Pair(AppRepository.PERMISSION_OVERLAY, getString(R.string.perm_overlay))
                     }
                 }
-                checkedIds.contains(R.id.chip_install_unknown) -> {
+                checkedId == R.id.chip_install_unknown -> {
                     if (ShizukuManager.isDhizukuMode()) {
                         Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
                     } else {
                         Pair(AppRepository.PERMISSION_INSTALL_UNKNOWN_APPS, getString(R.string.perm_install_unknown))
                     }
                 }
-                checkedIds.contains(R.id.chip_write_settings) -> {
+                checkedId == R.id.chip_write_settings -> {
                     if (ShizukuManager.isDhizukuMode()) {
                         Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
                     } else {
                         Pair(listOf("android.permission.WRITE_SETTINGS"), getString(R.string.perm_write_settings))
                     }
                 }
-                checkedIds.contains(R.id.chip_vibrate) -> {
+                checkedId == R.id.chip_vibrate -> {
                     Pair(AppRepository.PERMISSION_VIBRATE, getString(R.string.perm_vibrate))
                 }
-                checkedIds.contains(R.id.chip_clipboard) -> {
+                checkedId == R.id.chip_clipboard -> {
                     if (ShizukuManager.isDhizukuMode()) {
                         Pair(AppRepository.PERMISSION_MICROPHONE, getString(R.string.perm_microphone))
                     } else {
@@ -192,7 +194,8 @@ class PermissionsFragment : Fragment() {
             adapter.setSelectionMode(false)
             hideBatchActionBar()
             viewModel.loadAppsForPermissions(permissions)
-        }
+            }
+        )
     }
 
     private fun setupBatchActions() {

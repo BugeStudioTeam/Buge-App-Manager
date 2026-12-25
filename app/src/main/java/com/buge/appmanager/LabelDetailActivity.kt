@@ -18,6 +18,7 @@ import com.buge.appmanager.util.CustomLabelManager
 import com.buge.appmanager.util.LogManager
 import com.buge.appmanager.util.SnackbarHelper
 import com.buge.appmanager.viewmodel.LabelDetailViewModel
+import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -108,17 +109,21 @@ class LabelDetailActivity : BaseActivity() {
     }
 
     private fun setupViewChips() {
-        binding.viewChipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
-            val mode = when {
-                checkedIds.contains(R.id.chip_selected) -> ViewMode.SELECTED
-                else -> ViewMode.UNSELECTED
+        binding.viewChipGroup.addOnButtonCheckedListener(
+            MaterialButtonToggleGroup.OnButtonCheckedListener { _, checkedId, isChecked ->
+                if (!isChecked) return@OnButtonCheckedListener
+
+                currentViewMode = if (checkedId == R.id.chip_selected) {
+                    ViewMode.SELECTED
+                } else {
+                    ViewMode.UNSELECTED
+                }
+                if (adapter.isSelectionMode()) {
+                    exitSelectionMode()
+                }
+                applyFilter()
             }
-            currentViewMode = mode
-            if (adapter.isSelectionMode()) {
-                exitSelectionMode()
-            }
-            applyFilter()
-        }
+        )
     }
 
     private fun setupRecyclerView() {

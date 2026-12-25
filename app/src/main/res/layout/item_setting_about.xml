@@ -24,13 +24,13 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/icon"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:src="@mipmap/ic_launcher"
                 android:scaleType="centerCrop"
-                app:cornerRadius="8dp" />
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.M3.Medium" />
 
             <LinearLayout
                 android:layout_width="0dp"

@@ -20,11 +20,12 @@
         android:gravity="center_vertical"
         android:minHeight="72dp">
 
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/app_icon"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:scaleType="centerCrop" />
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.M3.Medium" />
 
         <LinearLayout
             android:layout_width="0dp"

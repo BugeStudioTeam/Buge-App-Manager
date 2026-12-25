@@ -3,7 +3,7 @@
 <!-- Copyright (C) 2026 Buge Studio -->
 <resources>
     <!-- Base Blue Theme -->
-    <style name="Theme.BugeAppManager" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.BugeAppManager" parent="Theme.Material3Expressive.Light.NoActionBar">
         <item name="fontFamily">@font/google_sans</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="colorPrimary">@color/md_theme_primary</item>

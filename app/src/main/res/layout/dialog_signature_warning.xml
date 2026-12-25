@@ -50,11 +50,10 @@
             android:fontFamily="@font/google_sans_regular" />
 
         <!-- Divider -->
-        <View
+        <com.google.android.material.divider.MaterialDivider
             android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginVertical="12dp"
-            android:background="?attr/colorOutlineVariant" />
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="12dp" />
 
         <!-- Trusted Platforms Label -->
         <TextView
@@ -151,13 +150,14 @@
             android:paddingHorizontal="8dp">
 
             <!-- Continue Anyway - Red Solid, white text -->
-            <androidx.appcompat.widget.AppCompatButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_continue"
+                style="?attr/materialButtonStyle"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_button_red_solid"
                 android:text="@string/signature_warning_button_continue"
                 android:textColor="@android:color/white"
                 android:textAppearance="?attr/textAppearanceButton"
@@ -167,17 +167,18 @@
                 android:includeFontPadding="false"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="0dp"
-                android:elevation="0dp"
-                android:stateListAnimator="@null" />
+                app:backgroundTint="@color/color_denied"
+                app:cornerRadius="32dp" />
 
             <!-- Exit Application - Red outline, red text -->
-            <androidx.appcompat.widget.AppCompatButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_exit"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:layout_weight="1"
                 android:layout_marginStart="6dp"
-                android:background="@drawable/bg_button_red_outline"
                 android:text="@string/signature_warning_button_exit"
                 android:textColor="@color/color_denied"
                 android:textAppearance="?attr/textAppearanceButton"
@@ -187,8 +188,9 @@
                 android:includeFontPadding="false"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="0dp"
-                android:elevation="0dp"
-                android:stateListAnimator="@null" />
+                app:strokeColor="@color/color_denied"
+                app:strokeWidth="2dp"
+                app:cornerRadius="32dp" />
 
         </LinearLayout>
 

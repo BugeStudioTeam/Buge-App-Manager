@@ -50,29 +50,30 @@
             android:clipToPadding="false"
             android:layout_marginBottom="8dp">
 
-            <com.google.android.material.chip.ChipGroup
+            <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/view_chip_group"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:checkedButton="@id/chip_unselected"
                 app:singleSelection="true"
                 app:selectionRequired="true">
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_unselected"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Unselected"
-                    android:checked="true" />
+                    android:text="Unselected" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_selected"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Selected" />
 
-            </com.google.android.material.chip.ChipGroup>
+            </com.google.android.material.button.MaterialButtonToggleGroup>
 
         </HorizontalScrollView>
 

@@ -27,131 +27,128 @@
             android:clipToPadding="false"
             android:paddingVertical="8dp">
 
-            <com.google.android.material.chip.ChipGroup
+            <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/permission_chip_group"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:checkedButton="@id/chip_mic"
                 app:singleSelection="true"
                 app:selectionRequired="true">
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_mic"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/perm_microphone"
-                    app:chipIcon="@drawable/ic_mic"
-                    android:checked="true" />
+                    android:text="@string/perm_microphone" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_camera"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/perm_camera"
-                    app:chipIcon="@drawable/ic_camera" />
+                    android:text="@string/perm_camera" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_location"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/perm_location"
-                    app:chipIcon="@drawable/ic_location" />
+                    android:text="@string/perm_location" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_contacts"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_contacts" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_storage"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_storage" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_manage_storage"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_manage_storage" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_phone"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_phone" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_sms"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_sms" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_calendar"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_calendar" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_sensors"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_body_sensors" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_notifications"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_notifications" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_vibrate"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_vibrate" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_clipboard"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_clipboard" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_overlay"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_overlay" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_install_unknown"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/perm_install_unknown" />
 
-                <com.google.android.material.chip.Chip
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_write_settings"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/perm_write_settings"
-                    app:chipIcon="@drawable/ic_settings" />
+                    android:text="@string/perm_write_settings" />
 
-            </com.google.android.material.chip.ChipGroup>
+            </com.google.android.material.button.MaterialButtonToggleGroup>
 
         </HorizontalScrollView>
 

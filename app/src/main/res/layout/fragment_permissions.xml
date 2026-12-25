@@ -41,33 +41,21 @@
                     style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/perm_microphone"
-                    app:icon="@drawable/ic_mic"
-                    app:iconGravity="textStart"
-                    app:iconPadding="4dp"
-                    app:iconSize="18dp" />
+                    android:text="@string/perm_microphone" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_camera"
                     style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/perm_camera"
-                    app:icon="@drawable/ic_camera"
-                    app:iconGravity="textStart"
-                    app:iconPadding="4dp"
-                    app:iconSize="18dp" />
+                    android:text="@string/perm_camera" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_location"
                     style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/perm_location"
-                    app:icon="@drawable/ic_location"
-                    app:iconGravity="textStart"
-                    app:iconPadding="4dp"
-                    app:iconSize="18dp" />
+                    android:text="@string/perm_location" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/chip_contacts"
@@ -158,11 +146,7 @@
                     style="@style/Widget.Buge.FilterSegmentedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/perm_write_settings"
-                    app:icon="@drawable/ic_settings"
-                    app:iconGravity="textStart"
-                    app:iconPadding="4dp"
-                    app:iconSize="18dp" />
+                    android:text="@string/perm_write_settings" />
 
             </com.google.android.material.button.MaterialButtonToggleGroup>
 

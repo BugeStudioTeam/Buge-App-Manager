@@ -471,7 +471,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
     private fun clearSearchText() {
         if (!isAdded || view == null) return
 
-        if (binding.searchEditText.text.isEmpty()) {
+        if (binding.searchEditText.text.isNullOrEmpty()) {
             searchQuery = ""
             binding.btnClearSearch.visibility = View.GONE
             return

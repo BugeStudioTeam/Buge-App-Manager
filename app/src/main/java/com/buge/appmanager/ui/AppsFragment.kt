@@ -70,6 +70,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
     private var selectedLabelId: String? = null
     private var currentFilter: AppFilter = AppFilter.ALL
     private var isUpdatingChips = false
+    private var isProgrammaticSearchChange = false
     private var searchQuery: String = ""
 
     private var tempZipFile: File? = null
@@ -295,7 +296,14 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
 
             searchQuery = text?.toString()?.trim() ?: ""
             btnClear.visibility = if (searchQuery.isNotEmpty()) View.VISIBLE else View.GONE
-            applyFilter(currentFilter)
+            if (isProgrammaticSearchChange) return@addTextChangedListener
+
+            val labelId = selectedLabelId
+            if (labelId != null) {
+                applyLabelFilter(labelId)
+            } else {
+                applyFilter(currentFilter)
+            }
         }
 
         btnClear.setOnClickListener {
@@ -308,7 +316,12 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
             searchEditText.setText("")
             searchQuery = ""
             searchEditText.requestFocus()
-            applyFilter(currentFilter)
+            val labelId = selectedLabelId
+            if (labelId != null) {
+                applyLabelFilter(labelId)
+            } else {
+                applyFilter(currentFilter)
+            }
         }
 
         searchEditText.setOnEditorActionListener { _, actionId, _ ->
@@ -349,8 +362,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
                     adapter.setSelectionMode(false)
                     hideBatchActionBar()
                 }
-                binding.searchEditText.setText("")
-                searchQuery = ""
+                clearSearchText()
                 applyFilter(filter)
             }
         )
@@ -376,10 +388,44 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
     private fun setupLabelChips() {
         val labels = CustomLabelManager.getLabels(requireContext())
         val chipGroup = binding.labelChipGroup
-        chipGroup.removeAllViews()
 
+        if (selectedLabelId != null && labels.none { it.id == selectedLabelId }) {
+            selectedLabelId = null
+        }
+
+        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            if (isUpdatingChips) return@setOnCheckedStateChangeListener
+
+            val checkedId = checkedIds.firstOrNull()
+            if (checkedId == null) {
+                val previousLabelId = selectedLabelId
+                if (previousLabelId != null) {
+                    isUpdatingChips = true
+                    try {
+                        for (i in 0 until chipGroup.childCount) {
+                            val chip = chipGroup.getChildAt(i) as? Chip
+                            if (chip != null && chip.tag == previousLabelId) {
+                                chip.isChecked = true
+                            }
+                        }
+                    } finally {
+                        isUpdatingChips = false
+                    }
+                    selectCustomLabel(previousLabelId)
+                }
+                return@setOnCheckedStateChangeListener
+            }
+
+            val chip = chipGroup.findViewById<Chip>(checkedId)
+                ?: return@setOnCheckedStateChangeListener
+            val labelId = chip.tag as? String
+                ?: return@setOnCheckedStateChangeListener
+            selectCustomLabel(labelId)
+        }
+
+        chipGroup.removeAllViews()
         chipGroup.isSelectionRequired = false
-        chipGroup.isSingleSelection = false
+        chipGroup.isSingleSelection = true
 
         if (labels.isNotEmpty()) {
             chipGroup.visibility = View.VISIBLE
@@ -389,43 +435,14 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
                 val chip = layoutInflater.inflate(R.layout.chip_label, chipGroup, false) as Chip
                 chip.text = label.name
                 chip.id = View.generateViewId()
-                val isSelected = selectedLabelId == label.id
-                chip.isChecked = isSelected
+                chip.tag = label.id
+                chip.isChecked = selectedLabelId == label.id
                 chip.isClickable = true
                 chip.isFocusable = true
 
                 val typeface = FontOverrideHelper.getTypefaceByStyle(android.graphics.Typeface.NORMAL)
                 if (typeface != null) {
                     chip.typeface = typeface
-                }
-
-                chip.setOnClickListener {
-                    if (isUpdatingChips) return@setOnClickListener
-
-                    val currentId = selectedLabelId
-
-                    if (currentId == label.id) {
-                        chip.isChecked = true
-                        return@setOnClickListener
-                    }
-
-                    isUpdatingChips = true
-
-                    for (i in 0 until chipGroup.childCount) {
-                        val c = chipGroup.getChildAt(i) as? Chip
-                        c?.isChecked = false
-                    }
-
-                    chip.isChecked = true
-                    selectedLabelId = label.id
-
-                    binding.filterChipGroup.clearChecked()
-
-                    isUpdatingChips = false
-
-                    binding.searchEditText.setText("")
-                    searchQuery = ""
-                    applyLabelFilter(label.id)
                 }
 
                 chipGroup.addView(chip)
@@ -436,10 +453,52 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
         }
     }
 
+    private fun selectCustomLabel(labelId: String) {
+        if (!isAdded || view == null) return
+
+        isUpdatingChips = true
+        try {
+            selectedLabelId = labelId
+            binding.filterChipGroup.clearChecked()
+        } finally {
+            isUpdatingChips = false
+        }
+
+        clearSearchText()
+        applyLabelFilter(labelId)
+    }
+
+    private fun clearSearchText() {
+        if (!isAdded || view == null) return
+
+        if (binding.searchEditText.text.isEmpty()) {
+            searchQuery = ""
+            binding.btnClearSearch.visibility = View.GONE
+            return
+        }
+
+        isProgrammaticSearchChange = true
+        try {
+            binding.searchEditText.setText("")
+        } finally {
+            isProgrammaticSearchChange = false
+        }
+        searchQuery = ""
+        binding.btnClearSearch.visibility = View.GONE
+    }
+
     private fun applyLabelFilter(labelId: String) {
         val label = CustomLabelManager.getLabelById(requireContext(), labelId)
         if (label != null) {
-            val filteredApps = allApps.filter { label.appPackages.contains(it.packageName) }
+            val labelApps = allApps.filter { label.appPackages.contains(it.packageName) }
+            val filteredApps = if (searchQuery.isEmpty()) {
+                labelApps
+            } else {
+                labelApps.filter {
+                    it.appName.contains(searchQuery, ignoreCase = true) ||
+                    it.packageName.contains(searchQuery, ignoreCase = true)
+                }
+            }
             val items = filteredApps.map { AppsItem(it) }
             adapter.submitList(items)
             if (!isRestoringScroll) {

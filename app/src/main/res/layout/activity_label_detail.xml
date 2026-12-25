@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -23,7 +23,7 @@
             app:titleTextColor="?attr/colorOnSurface" />
 
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
@@ -114,7 +114,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_batch_add"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="?attr/materialButtonTonalStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Add"
@@ -129,7 +129,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_batch_remove"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="?attr/materialButtonTonalStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Remove"
@@ -156,15 +156,12 @@
             android:visibility="gone"
             android:background="?attr/colorSurface">
 
-            <com.google.android.material.progressindicator.CircularProgressIndicator
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+            <com.google.android.material.loadingindicator.LoadingIndicator
+                style="@style/Widget.Material3.LoadingIndicator.Contained"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:indeterminate="true"
-                app:indicatorColor="?attr/colorPrimary"
-                app:trackThickness="4dp"
-                app:indicatorSize="48dp"
-                app:indicatorDirectionCircular="clockwise" />
+                app:indicatorColor="?attr/colorPrimary" />
 
         </FrameLayout>
 

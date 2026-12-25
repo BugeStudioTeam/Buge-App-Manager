@@ -10,7 +10,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.OvershootInterpolator
-import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
@@ -40,6 +39,7 @@ import com.buge.appmanager.util.SplitPaneController
 import com.buge.appmanager.viewmodel.AppsViewModel
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -581,7 +581,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
         shareJob?.cancel()
 
         val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_share_progress, null)
-        val progressBar = dialogView.findViewById<ProgressBar>(R.id.share_progress_bar)
+        val progressBar = dialogView.findViewById<LinearProgressIndicator>(R.id.share_progress_bar)
         val progressText = dialogView.findViewById<TextView>(R.id.share_progress_text)
         val fileNameText = dialogView.findViewById<TextView>(R.id.share_file_name_text)
 
@@ -632,7 +632,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
 
     private suspend fun createApkZipWithProgress(
         apps: List<AppInfo>,
-        progressBar: ProgressBar,
+        progressBar: LinearProgressIndicator,
         progressText: TextView,
         fileNameText: TextView
     ): File? = withContext(Dispatchers.IO) {

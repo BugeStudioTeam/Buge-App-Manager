@@ -54,17 +54,14 @@
     <!-- Toggle button - fixed width issue -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_toggle_perm"
-        style="@style/Widget.Material3.Button.TonalButton"
+        style="?attr/materialButtonTonalStyle"
         android:layout_width="wrap_content"
-        android:layout_height="36dp"
+        android:layout_height="wrap_content"
         android:minWidth="72dp"
         android:paddingHorizontal="12dp"
         android:textSize="12sp"
         android:maxLines="1"
         android:singleLine="true"
-        android:ellipsize="marquee"
-        android:marqueeRepeatLimit="marquee_forever"
-        android:scrollHorizontally="true"
         app:iconPadding="0dp" />
 
 </LinearLayout>

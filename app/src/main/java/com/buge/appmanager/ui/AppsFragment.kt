@@ -39,7 +39,6 @@ import com.buge.appmanager.util.SplitPaneController
 import com.buge.appmanager.viewmodel.AppsViewModel
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
-import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import kotlinx.coroutines.Dispatchers
@@ -244,7 +243,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
                 if (selectedLabelId != null) {
                     isUpdatingChips = true
                     for (i in 0 until binding.labelChipGroup.childCount) {
-                        val chip = binding.labelChipGroup.getChildAt(i) as? Chip
+                        val chip = binding.labelChipGroup.getChildAt(i) as? MaterialButton
                         chip?.isChecked = false
                     }
                     selectedLabelId = null
@@ -344,7 +343,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
 
                 isUpdatingChips = true
                 for (i in 0 until binding.labelChipGroup.childCount) {
-                    val chip = binding.labelChipGroup.getChildAt(i) as? Chip
+                    val chip = binding.labelChipGroup.getChildAt(i) as? MaterialButton
                     chip?.isChecked = false
                 }
                 selectedLabelId = null
@@ -364,6 +363,40 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
                 }
                 clearSearchText()
                 applyFilter(filter)
+            }
+        )
+
+        binding.labelChipGroup.addOnButtonCheckedListener(
+            MaterialButtonToggleGroup.OnButtonCheckedListener { group, checkedId, isChecked ->
+                if (isUpdatingChips) return@OnButtonCheckedListener
+
+                if (!isChecked) {
+                    if (group.checkedButtonId != View.NO_ID) {
+                        return@OnButtonCheckedListener
+                    }
+                    val previousLabelId = selectedLabelId
+                    if (previousLabelId != null) {
+                        isUpdatingChips = true
+                        try {
+                            for (i in 0 until group.childCount) {
+                                val button = group.getChildAt(i) as? MaterialButton
+                                if (button != null && button.tag == previousLabelId) {
+                                    button.isChecked = true
+                                }
+                            }
+                        } finally {
+                            isUpdatingChips = false
+                        }
+                        selectCustomLabel(previousLabelId)
+                    }
+                    return@OnButtonCheckedListener
+                }
+
+                val button = group.findViewById<MaterialButton>(checkedId)
+                    ?: return@OnButtonCheckedListener
+                val labelId = button.tag as? String
+                    ?: return@OnButtonCheckedListener
+                selectCustomLabel(labelId)
             }
         )
 
@@ -393,63 +426,37 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
             selectedLabelId = null
         }
 
-        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
-            if (isUpdatingChips) return@setOnCheckedStateChangeListener
+        isUpdatingChips = true
+        try {
+            chipGroup.clearChecked()
+            chipGroup.removeAllViews()
 
-            val checkedId = checkedIds.firstOrNull()
-            if (checkedId == null) {
-                val previousLabelId = selectedLabelId
-                if (previousLabelId != null) {
-                    isUpdatingChips = true
-                    try {
-                        for (i in 0 until chipGroup.childCount) {
-                            val chip = chipGroup.getChildAt(i) as? Chip
-                            if (chip != null && chip.tag == previousLabelId) {
-                                chip.isChecked = true
-                            }
-                        }
-                    } finally {
-                        isUpdatingChips = false
+            if (labels.isNotEmpty()) {
+                chipGroup.visibility = View.VISIBLE
+                binding.labelDivider.visibility = View.VISIBLE
+
+                for (label in labels) {
+                    val button = layoutInflater.inflate(R.layout.button_label, chipGroup, false) as MaterialButton
+                    button.text = label.name
+                    button.id = View.generateViewId()
+                    button.tag = label.id
+                    button.isClickable = true
+                    button.isFocusable = true
+
+                    val typeface = FontOverrideHelper.getTypefaceByStyle(android.graphics.Typeface.NORMAL)
+                    if (typeface != null) {
+                        button.typeface = typeface
                     }
-                    selectCustomLabel(previousLabelId)
+
+                    chipGroup.addView(button)
+                    button.isChecked = selectedLabelId == label.id
                 }
-                return@setOnCheckedStateChangeListener
+            } else {
+                chipGroup.visibility = View.GONE
+                binding.labelDivider.visibility = View.GONE
             }
-
-            val chip = chipGroup.findViewById<Chip>(checkedId)
-                ?: return@setOnCheckedStateChangeListener
-            val labelId = chip.tag as? String
-                ?: return@setOnCheckedStateChangeListener
-            selectCustomLabel(labelId)
-        }
-
-        chipGroup.removeAllViews()
-        chipGroup.isSelectionRequired = false
-        chipGroup.isSingleSelection = true
-
-        if (labels.isNotEmpty()) {
-            chipGroup.visibility = View.VISIBLE
-            binding.labelDivider.visibility = View.VISIBLE
-
-            for (label in labels) {
-                val chip = layoutInflater.inflate(R.layout.chip_label, chipGroup, false) as Chip
-                chip.text = label.name
-                chip.id = View.generateViewId()
-                chip.tag = label.id
-                chip.isChecked = selectedLabelId == label.id
-                chip.isClickable = true
-                chip.isFocusable = true
-
-                val typeface = FontOverrideHelper.getTypefaceByStyle(android.graphics.Typeface.NORMAL)
-                if (typeface != null) {
-                    chip.typeface = typeface
-                }
-
-                chipGroup.addView(chip)
-            }
-        } else {
-            chipGroup.visibility = View.GONE
-            binding.labelDivider.visibility = View.GONE
+        } finally {
+            isUpdatingChips = false
         }
     }
 

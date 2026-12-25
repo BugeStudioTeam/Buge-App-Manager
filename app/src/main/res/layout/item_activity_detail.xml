@@ -68,16 +68,13 @@
                 android:id="@+id/btn_launch"
                 style="?attr/materialButtonTonalStyle"
                 android:layout_width="wrap_content"
-                android:layout_height="36dp"
+                android:layout_height="wrap_content"
                 android:minWidth="60dp"
                 android:paddingHorizontal="12dp"
                 android:text="@string/launch"
                 android:textSize="12sp"
                 android:maxLines="1"
-                android:singleLine="true"
-                android:ellipsize="marquee"
-                android:marqueeRepeatLimit="marquee_forever"
-                android:scrollHorizontally="true" />
+                android:singleLine="true" />
 
         </LinearLayout>
 

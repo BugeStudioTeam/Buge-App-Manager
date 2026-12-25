@@ -11,7 +11,7 @@ import android.view.LayoutInflater
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.AppCompatButton
+import com.google.android.material.button.MaterialButton
 import com.buge.appmanager.R
 import com.buge.appmanager.util.SignatureValidator
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -40,8 +40,8 @@ object SignatureWarningDialog {
         val currentDialog = dialog
 
         // Button listeners
-        val btnContinue = view.findViewById<AppCompatButton>(R.id.btn_continue)
-        val btnExit = view.findViewById<AppCompatButton>(R.id.btn_exit)
+        val btnContinue = view.findViewById<MaterialButton>(R.id.btn_continue)
+        val btnExit = view.findViewById<MaterialButton>(R.id.btn_exit)
 
         // Fuck: Continue anyway - dismiss dialog
         btnContinue?.setOnClickListener {

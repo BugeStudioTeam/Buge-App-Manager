@@ -197,7 +197,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_select_all"
-                    style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                    style="?attr/materialIconButtonFilledTonalStyle"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:padding="8dp"
@@ -210,7 +210,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_clear_selection"
-                    style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                    style="?attr/materialIconButtonFilledTonalStyle"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:padding="8dp"
@@ -223,7 +223,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_batch_revoke"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="?attr/materialButtonTonalStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/batch_revoke"
@@ -239,7 +239,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_batch_grant"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="?attr/materialButtonTonalStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/batch_grant"
@@ -264,16 +264,13 @@
             android:visibility="gone"
             android:background="?attr/colorSurface">
 
-            <com.google.android.material.progressindicator.CircularProgressIndicator
+            <com.google.android.material.loadingindicator.LoadingIndicator
                 android:id="@+id/progress_bar"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                style="@style/Widget.Material3.LoadingIndicator.Contained"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:indeterminate="true"
-                app:indicatorColor="?attr/colorPrimary"
-                app:trackThickness="4dp"
-                app:indicatorSize="48dp"
-                app:indicatorDirectionCircular="clockwise" />
+                app:indicatorColor="?attr/colorPrimary" />
 
         </FrameLayout>
 

@@ -11,12 +11,12 @@ import android.view.animation.LinearInterpolator
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.widget.Toolbar
+import com.google.android.material.appbar.MaterialToolbar
 import androidx.core.animation.doOnEnd
 
 class AboutUsActivity : BaseActivity() {
 
-    private lateinit var toolbar: Toolbar
+    private lateinit var toolbar: MaterialToolbar
     private lateinit var tvVersion: TextView
     private lateinit var cardGithub: LinearLayout
     private lateinit var cardTelegram: LinearLayout

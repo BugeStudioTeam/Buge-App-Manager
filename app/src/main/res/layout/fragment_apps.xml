@@ -114,53 +114,52 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
-                        <com.google.android.material.chip.ChipGroup
+                        <com.google.android.material.button.MaterialButtonToggleGroup
                             android:id="@+id/filter_chip_group"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:singleSelection="true"
+                            android:orientation="horizontal"
                             app:selectionRequired="true"
-                            app:chipSpacing="8dp"
-                            app:chipSpacingVertical="4dp">
+                            app:singleSelection="true">
 
-                            <com.google.android.material.chip.Chip
+                            <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_all"
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="?attr/materialButtonOutlinedStyle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/filter_all"
-                                android:checked="true" />
+                                android:checked="true"
+                                android:text="@string/filter_all" />
 
-                            <com.google.android.material.chip.Chip
+                            <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_user"
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="?attr/materialButtonOutlinedStyle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/filter_user" />
 
-                            <com.google.android.material.chip.Chip
+                            <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_system"
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="?attr/materialButtonOutlinedStyle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/filter_system" />
 
-                            <com.google.android.material.chip.Chip
+                            <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_disabled"
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="?attr/materialButtonOutlinedStyle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/filter_disabled"
                                 android:visibility="gone" />
 
-                            <com.google.android.material.chip.Chip
+                            <com.google.android.material.button.MaterialButton
                                 android:id="@+id/chip_favorite"
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="?attr/materialButtonOutlinedStyle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/filter_favorite" />
 
-                        </com.google.android.material.chip.ChipGroup>
+                        </com.google.android.material.button.MaterialButtonToggleGroup>
 
                         <View
                             android:id="@+id/label_divider"

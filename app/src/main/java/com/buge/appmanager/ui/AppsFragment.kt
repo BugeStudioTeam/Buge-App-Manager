@@ -569,7 +569,7 @@ class AppsFragment : Fragment(), AppDetailFragment.OnDetailCloseListener {
             if (selected.isEmpty()) return@setOnClickListener
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.uninstall)
-                .setMessage("Uninstall ${selected.size} selected app(s)?")
+                .setMessage(getString(R.string.batch_uninstall_confirm, selected.size))
                 .setPositiveButton(R.string.confirm) { _, _ ->
                     batchUninstall(selected)
                 }

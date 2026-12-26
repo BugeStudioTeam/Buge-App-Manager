@@ -224,7 +224,7 @@ class AppDetailFragment : Fragment() {
             }
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.uninstall)
-                .setMessage("Uninstall ${app.appName}?")
+                .setMessage(getString(R.string.uninstall_confirm, app.appName))
                 .setPositiveButton(R.string.confirm) { _, _ ->
                     viewModel.uninstallApp()
                 }
@@ -241,7 +241,7 @@ class AppDetailFragment : Fragment() {
             }
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.clear_data)
-                .setMessage("Clear all data for ${app.appName}? This cannot be undone.")
+                .setMessage(getString(R.string.clear_data_confirm, app.appName))
                 .setPositiveButton(R.string.confirm) { _, _ ->
                     viewModel.clearData()
                 }

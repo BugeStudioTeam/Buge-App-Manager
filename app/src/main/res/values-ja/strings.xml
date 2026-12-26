@@ -243,6 +243,7 @@
     <string name="cannot_launch_app">このアプリを起動できません</string>
     <string name="force_stop_confirm">%s を強制停止しますか？</string>
     <string name="uninstall_confirm">%s をアンインストールしますか？</string>
+    <string name="batch_uninstall_confirm">選択した %d 個のアプリをアンインストールしますか？</string>
     <string name="clear_data_confirm">%s のすべてのデータを消去しますか？この操作は元に戻せません。</string>
 
     <!-- Permissions List -->

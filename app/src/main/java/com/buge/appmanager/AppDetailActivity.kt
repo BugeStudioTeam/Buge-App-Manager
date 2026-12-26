@@ -1010,7 +1010,7 @@ class AppDetailActivity : BaseActivity() {
             }
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.uninstall)
-                .setMessage("Uninstall ${binding.appName.text}?")
+                .setMessage(getString(R.string.uninstall_confirm, binding.appName.text))
                 .setPositiveButton(R.string.confirm) { _, _ ->
                     viewModel.uninstallApp()
                     LogManager.info(this, "Uninstall initiated", "Package: $packageName")
@@ -1029,7 +1029,7 @@ class AppDetailActivity : BaseActivity() {
             }
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.clear_data)
-                .setMessage("Clear all data for ${binding.appName.text}? This cannot be undone.")
+                .setMessage(getString(R.string.clear_data_confirm, binding.appName.text))
                 .setPositiveButton(R.string.confirm) { _, _ ->
                     viewModel.clearData()
                     LogManager.info(this, "Clear data executed", "Package: $packageName")

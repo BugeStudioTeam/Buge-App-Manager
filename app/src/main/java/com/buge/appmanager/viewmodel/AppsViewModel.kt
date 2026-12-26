@@ -14,6 +14,8 @@ import com.buge.appmanager.model.AppInfo
 import com.buge.appmanager.model.AppSortOrder
 import com.buge.appmanager.util.LogManager
 import com.buge.appmanager.util.PreferencesManager
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 class AppsViewModel(application: Application) : AndroidViewModel(application) {
@@ -28,6 +30,9 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> = _error
+
+    private var loadJob: Job? = null
+    private var loadSignature: String? = null
 
     var currentFilter = AppFilter.ALL
     var currentSort = AppSortOrder.NAME
@@ -58,20 +63,30 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun loadApps() {
-        viewModelScope.launch {
+        val showDisabledApps = PreferencesManager.getShowDisabledApps(getApplication())
+        val signature = "$currentFilter|$currentSort|$searchQuery|$showDisabledApps"
+        if (loadJob?.isActive == true && loadSignature == signature) {
+            return
+        }
+        loadJob?.cancel()
+        loadSignature = signature
+        loadJob = viewModelScope.launch {
             _isLoading.value = true
             _error.value = null
             try {
-                val showSystemApps = true
-                val showDisabledApps = PreferencesManager.getShowDisabledApps(getApplication())
-                val result = repository.getInstalledApps(currentFilter, currentSort, searchQuery, showSystemApps, showDisabledApps)
+                val result = repository.getInstalledApps(currentFilter, currentSort, searchQuery, true, showDisabledApps)
                 _apps.value = result
                 LogManager.info(getApplication(), "Apps loaded", "Count: ${result.size}, Filter: $currentFilter, Sort: $currentSort, Search: $searchQuery")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message
                 LogManager.error(getApplication(), "Failed to load apps", e.message)
             } finally {
-                _isLoading.value = false
+                if (loadSignature == signature) {
+                    loadSignature = null
+                    _isLoading.value = false
+                }
             }
         }
     }

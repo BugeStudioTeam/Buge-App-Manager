@@ -242,6 +242,7 @@
     <string name="cannot_launch_app">Bu uygulama başlatılamıyor</string>
     <string name="force_stop_confirm">%s durmaya zorlansın mı?</string>
     <string name="uninstall_confirm">%s kaldırılsın mı?</string>
+    <string name="batch_uninstall_confirm">Seçili %d uygulama kaldırılsın mı?</string>
     <string name="clear_data_confirm">%s için tüm veriler temizlensin mi? Bu işlem geri alınamaz.</string>
 
     <!-- Permissions List -->

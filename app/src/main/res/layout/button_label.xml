@@ -2,13 +2,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <!-- Copyright (C) 2026 Buge Studio -->
 <com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Widget.Buge.FilterSegmentedButton"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:textAppearance="?attr/textAppearanceLabelLarge"
-    android:fontFamily="@font/google_sans_regular"
-    app:icon="@drawable/ic_tag"
-    app:iconGravity="textStart"
-    app:iconPadding="4dp"
-    app:iconSize="18dp" />
+    android:fontFamily="@font/google_sans_regular" />

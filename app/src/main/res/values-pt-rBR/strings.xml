@@ -243,6 +243,7 @@
     <string name="cannot_launch_app">Não é possível iniciar este app</string>
     <string name="force_stop_confirm">Forçar parada de %s?</string>
     <string name="uninstall_confirm">Desinstalar %s?</string>
+    <string name="batch_uninstall_confirm">Desinstalar %d app(s) selecionado(s)?</string>
     <string name="clear_data_confirm">Limpar todos os dados de %s? Isso não pode ser desfeito.</string>
 
     <!-- Permissions List -->

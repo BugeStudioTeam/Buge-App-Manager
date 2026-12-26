@@ -350,12 +350,6 @@ class AppRepository(private val context: Context) {
                         pkg.versionCode.toLong()
                     }
 
-                    val icon = try {
-                        pm.getApplicationIcon(pkg.packageName)
-                    } catch (e: Exception) {
-                        null
-                    }
-
                     val targetSdkVersion = appInfo.targetSdkVersion
                     val minSdkVersion = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                         appInfo.minSdkVersion
@@ -370,7 +364,7 @@ class AppRepository(private val context: Context) {
                         appName = appName,
                         versionName = versionName,
                         versionCode = versionCode,
-                        icon = icon,
+                        icon = null,
                         isSystemApp = isSystem,
                         isEnabled = isEnabled,
                         installTime = pkg.firstInstallTime,
@@ -659,16 +653,29 @@ class AppRepository(private val context: Context) {
             val result = mutableListOf<Pair<AppInfo, Map<String, Boolean>>>()
 
             for (app in allApps) {
-                val appPermMap = mutableMapOf<String, Boolean>()
-
-                for (targetPerm in filteredPermissions) {
-                    val hasInManifest = if (targetPerm == "android.permission.READ_CLIPBOARD") {
-                        true
+                val pkgInfo = try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        pm.getPackageInfo(
+                            app.packageName,
+                            PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong())
+                        )
                     } else {
-                        hasPermissionInManifest(app.packageName, targetPerm)
+                        @Suppress("DEPRECATION")
+                        pm.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS)
                     }
+                } catch (e: Exception) {
+                    null
+                }
+                val requestedPerms = pkgInfo?.requestedPermissions ?: emptyArray()
+                val permFlags = pkgInfo?.requestedPermissionsFlags ?: IntArray(0)
+
+                val appPermMap = mutableMapOf<String, Boolean>()
+                for (targetPerm in filteredPermissions) {
+                    val hasInManifest = targetPerm == "android.permission.READ_CLIPBOARD" ||
+                        requestedPerms.contains(targetPerm)
 
                     if (hasInManifest) {
+                        val idx = requestedPerms.indexOf(targetPerm)
                         val isGranted = when (targetPerm) {
                             "android.permission.WRITE_SETTINGS" -> {
                                 ShizukuManager.getWriteSettingsStatus(app.packageName) ?: false
@@ -689,20 +696,6 @@ class AppRepository(private val context: Context) {
                                 getSpecialPermissionStatus(app.packageName, "android.permission.READ_CLIPBOARD") ?: true
                             }
                             else -> {
-                                val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                    pm.getPackageInfo(
-                                        app.packageName,
-                                        PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong())
-                                    )
-                                } else {
-                                    @Suppress("DEPRECATION")
-                                    pm.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS)
-                                }
-
-                                val requestedPerms = pkgInfo?.requestedPermissions ?: emptyArray()
-                                val permFlags = pkgInfo?.requestedPermissionsFlags ?: IntArray(0)
-
-                                val idx = requestedPerms.indexOf(targetPerm)
                                 if (idx >= 0 && idx < permFlags.size) {
                                     getSpecialPermissionStatus(app.packageName, targetPerm)
                                         ?: ((permFlags[idx] and PackageInfo.REQUESTED_PERMISSION_GRANTED) != 0)

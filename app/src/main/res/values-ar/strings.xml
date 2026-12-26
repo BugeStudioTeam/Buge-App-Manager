@@ -243,6 +243,7 @@
     <string name="cannot_launch_app">لا يمكن تشغيل هذا التطبيق</string>
     <string name="force_stop_confirm">إيقاف %s إجباريًا؟</string>
     <string name="uninstall_confirm">إلغاء تثبيت %s؟</string>
+    <string name="batch_uninstall_confirm">إلغاء تثبيت %d تطبيق محدد؟</string>
     <string name="clear_data_confirm">مسح جميع بيانات %s؟ لا يمكن التراجع عن هذا الإجراء.</string>
 
     <!-- Permissions List -->

@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
 import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.AppInfo
+import com.buge.appmanager.util.AppIconCache
 import com.buge.appmanager.util.CornerPressAnimator
 import com.google.android.material.chip.Chip
 
@@ -158,7 +159,12 @@ class AppPermissionAdapter(
         private val textContainer: ViewGroup = appName.parent as ViewGroup
 
         fun bind(item: AppPermissionItem) {
-            appIcon.setImageDrawable(item.app.icon)
+            val icon = item.app.icon ?: AppIconCache.get(itemView.context, item.app.packageName)
+            if (icon != null) {
+                appIcon.setImageDrawable(icon)
+            } else {
+                appIcon.setImageResource(android.R.drawable.sym_def_app_icon)
+            }
             appName.text = item.app.appName
             packageName.text = item.app.packageName
 

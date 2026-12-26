@@ -243,6 +243,7 @@
     <string name="cannot_launch_app">이 앱을 실행할 수 없음</string>
     <string name="force_stop_confirm">%s을(를) 강제 중지하시겠습니까?</string>
     <string name="uninstall_confirm">%s을(를) 제거하시겠습니까?</string>
+    <string name="batch_uninstall_confirm">선택한 앱 %d개를 제거하시겠습니까?</string>
     <string name="clear_data_confirm">%s의 모든 데이터를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</string>
 
     <!-- Permissions List -->

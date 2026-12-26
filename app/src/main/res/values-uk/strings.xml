@@ -243,6 +243,7 @@
     <string name="cannot_launch_app">Не вдалося запустити цей застосунок</string>
     <string name="force_stop_confirm">Примусово зупинити %s?</string>
     <string name="uninstall_confirm">Видалити %s?</string>
+    <string name="batch_uninstall_confirm">Видалити %d вибраних застосунків?</string>
     <string name="clear_data_confirm">Очистити всі дані %s? Цю дію неможливо скасувати.</string>
 
     <!-- Permissions List -->

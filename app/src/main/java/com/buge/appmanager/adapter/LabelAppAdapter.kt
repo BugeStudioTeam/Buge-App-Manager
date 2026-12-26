@@ -14,6 +14,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
+import com.buge.appmanager.util.AppIconCache
 import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.AppInfo
 
@@ -158,7 +159,7 @@ class LabelAppAdapter(
         private val cardView: View = itemView
 
         fun bind(item: LabelAppItem, selectionMode: Boolean) {
-            val icon = item.app.icon
+            val icon = item.app.icon ?: AppIconCache.get(itemView.context, item.app.packageName)
             if (icon != null) {
                 appIcon.setImageDrawable(icon)
             } else {

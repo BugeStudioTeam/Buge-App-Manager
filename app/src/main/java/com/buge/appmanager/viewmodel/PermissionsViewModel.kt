@@ -14,6 +14,8 @@ import com.buge.appmanager.shizuku.ShizukuManager
 import com.buge.appmanager.shizuku.ShizukuResult
 import com.buge.appmanager.util.LogManager
 import com.buge.appmanager.util.PreferencesManager
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 class PermissionsViewModel(application: Application) : AndroidViewModel(application) {
@@ -31,16 +33,20 @@ class PermissionsViewModel(application: Application) : AndroidViewModel(applicat
     val systemOpBlocked: LiveData<Boolean> = _systemOpBlocked
 
     private var currentPermissions: List<String> = emptyList()
+    private var loadJob: Job? = null
 
     fun loadAppsForPermissions(permissions: List<String>) {
         currentPermissions = permissions
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _isLoading.value = true
             try {
                 val showSystemApps = PreferencesManager.getShowSystemApps(getApplication())
                 val result = repository.getAppsWithPermissionCategory(permissions, showSystemApps)
                 _appsWithPermission.value = result
                 LogManager.info(getApplication(), "Loaded apps for permissions", "Permissions: $permissions, Count: ${result.size}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _appsWithPermission.value = emptyList()
                 LogManager.error(getApplication(), "Failed to load apps for permissions", e.message)

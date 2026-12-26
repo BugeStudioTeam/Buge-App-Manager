@@ -48,12 +48,12 @@ abstract class BaseActivity : AppCompatActivity() {
         applyFontNow()
     }
 
-    override fun setContentView(view: View) {
+    override fun setContentView(view: View?) {
         super.setContentView(view)
         applyFontNow()
     }
 
-    override fun setContentView(view: View, params: ViewGroup.LayoutParams) {
+    override fun setContentView(view: View?, params: ViewGroup.LayoutParams?) {
         super.setContentView(view, params)
         applyFontNow()
     }

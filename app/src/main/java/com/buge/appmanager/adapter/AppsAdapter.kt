@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.buge.appmanager.R
 import com.buge.appmanager.util.MarqueeHelper
 import com.buge.appmanager.model.AppInfo
+import com.buge.appmanager.util.AppIconCache
 import com.buge.appmanager.util.CornerPressAnimator
 
 data class AppsItem(
@@ -167,8 +168,9 @@ class AppsAdapter(
 
         fun bind(item: AppsItem) {
             val app = item.app
-            if (app.icon != null) {
-                appIcon.setImageDrawable(app.icon)
+            val icon = app.icon ?: AppIconCache.get(itemView.context, app.packageName)
+            if (icon != null) {
+                appIcon.setImageDrawable(icon)
             } else {
                 appIcon.setImageResource(android.R.drawable.sym_def_app_icon)
             }

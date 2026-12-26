@@ -69,7 +69,6 @@ class ActivitiesFragment : Fragment(), ActivityDetailFragment.OnDetailCloseListe
         setupSearch()
         setupSwipeRefresh()
         observeViewModel()
-        viewModel.loadApps()
 
         runSpringEnterAnimation()
     }

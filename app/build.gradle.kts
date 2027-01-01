@@ -23,8 +23,8 @@ android {
         applicationId = "com.buge.appmanager"
         minSdk = 26
         targetSdk = 34
-        versionCode = 280
-        versionName = "14.106.173"
+        versionCode = 284
+        versionName = "14.107.176"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

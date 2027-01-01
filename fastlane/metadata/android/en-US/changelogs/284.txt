@@ -1,0 +1,14 @@
+**14.107.176**
+
+**Changed**
+- Updated `compileSdk` to 37
+
+**Optimizations**
+- Fully updated Material Design 3 Expressive UI
+- Optimized app interface loading method to prevent ANR
+
+**Fixes**
+- Fixed layout errors caused by interface calling SystemUI
+
+**Contributors of this version:**
+None
